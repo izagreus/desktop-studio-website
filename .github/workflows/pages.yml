@@ -1,0 +1,41 @@
+# Deploys the website to GitHub Pages from main. Only the site files are uploaded (allowlist below):
+# no tools, no workflow files, no README. No secrets are used; release data comes from the public repo's API.
+# The custom domain is a Pages setting (Settings > Pages), not the CNAME file, when Pages is deployed by Actions.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'izagreus/desktop-studio-website'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy only the site files
+        run: |
+          mkdir _site
+          cp -r index.html privacy.html release.json CNAME assets *.png *.jpg _site/
+          # the release block must still be in the page
+          grep -q '<!--release--><script id="release" type="application/json">' _site/index.html
+          ! find _site -name '*.map' -o -name '*.mjs' -o -name '*.key' -o -name '.env*' | grep .
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
