@@ -13,7 +13,7 @@ const NAMES = {
   clock: ["Clock", "الساعة"], weather: ["Weather", "الطقس"], calendar: ["Calendar", "التقويم"], usage: ["PC usage", "استهلاك الجهاز"],
   specs: ["PC specifications", "مواصفات الجهاز"], mixer: ["Sound mixer", "خالط الصوت"], folder: ["Folder", "المجلد"], note: ["Notes", "الملاحظات"],
 };
-const FACES = [["digital", ["Digital", "رقمية"]], ["analog", ["Analog", "عقارب"]], ["minimal", ["Minimal", "بسيطة"]], ["flip", ["Flip", "قلّابة"]], ["words", ["Words", "كلمات"]]];
+const FACES = [["digital", ["Digital", "رقمية"]], ["analog", ["Analog", "عقارب"]], ["minimal", ["Minimal", "بسيطة"]], ["flip", ["Flip", "قلّابة"]]];
 const COLORS = ["#3d8bff", "#7c5cff", "#c45ce0", "#e5534b", "#f07a32", "#e2a52f", "#2bb673", "#1fa3c4", "#8a94a8"];
 
 // at: the top-left cell on the wide 12-column desktop. Like a real desktop, some wallpaper is left free.
@@ -22,7 +22,6 @@ const W = [
   { k: "clock", size: "l", c: "#3d8bff", clear: 15, face: "digital", at: [1, 1] },
   { k: "folder", size: "s", c: "#e2a52f", clear: 15, at: [5, 1], open: true },
   { k: "usage", size: "m", c: "#2bb673", clear: 15, at: [8, 1] },
-  { k: "note", size: "s", c: "#f0c34a", clear: 0, at: [11, 1] },
   { k: "weather", size: "m", c: "#1fa3c4", clear: 15, at: [1, 4] },
   { k: "calendar", size: "m", c: "#c45ce0", clear: 15, at: [4, 4] },
   { k: "mixer", size: "m", c: "#7c5cff", clear: 15, at: [7, 4] },

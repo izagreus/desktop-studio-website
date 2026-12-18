@@ -1,24 +1,24 @@
 {
-  "version": "0.1.39",
-  "date": "2026-12-16",
-  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.39",
+  "version": "0.1.40",
+  "date": "2026-12-18",
+  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.40",
   "exe": {
-    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.39/Desktop.Studio_0.1.39_x64-setup.exe",
-    "name": "Desktop.Studio_0.1.39_x64-setup.exe",
-    "size": 4241901
+    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.40/Desktop.Studio_0.1.40_x64-setup.exe",
+    "name": "Desktop.Studio_0.1.40_x64-setup.exe",
+    "size": 4410292
   },
-  "downloads": 169,
+  "downloads": 177,
   "highlights": {
-    "version": "0.1.39",
+    "version": "0.1.40",
     "ar": [
-      "مفتاح جديد للنوتش: يختفي على سطح المكتب بعد مدة تختارها، ويعود عند تحريك الفأرة إلى الحافة العلوية",
-      "يمكن الآن نقل مجموعات «غير المصنّفة» و«المكرّرة» و«الملفات المؤقتة» وتغيير عرضها مثل أي مجموعة",
-      "مجموعات ذكية تفرز الأيقونات الجديدة، وترتيب يتذكر كل إعداد عرض"
+      "نوتش بتصميم جديد: غلاف الأغنية والصوت والمؤقت وكتم الميكروفون، وتنبيه عند اكتمال التنزيلات",
+      "رف للملفات: اسحب ملفاتك إلى النوتش لتضعها جانبًا، ثم اسحبها إلى أي تطبيق أو مجموعة",
+      "عشرة أنماط للساعة، وتقويم بأحداثك، ومجموعات على كل الشاشات، واستهلاك أقل بكثير للذاكرة"
     ],
     "en": [
-      "A new notch switch: it tucks away on the desktop after a delay you pick, and the top edge brings it back",
-      "Unsorted, Duplicates and Temporary files can now be moved and resized like any group",
-      "Smart groups sort new icons, and the layout remembers each display setup"
+      "A redesigned notch: the song's cover, volume, timer, microphone mute, and a word when a download is done",
+      "A file shelf: drag files to the notch to put them aside, then into any app or group",
+      "Ten clock styles, a calendar with your events, groups on every screen, and much less memory"
     ]
   }
 }
