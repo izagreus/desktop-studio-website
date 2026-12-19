@@ -1,24 +1,24 @@
 {
-  "version": "0.1.41",
-  "date": "2026-12-18",
-  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.41",
+  "version": "0.1.42",
+  "date": "2026-12-19",
+  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.42",
   "exe": {
-    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.41/Desktop.Studio_0.1.41_x64-setup.exe",
-    "name": "Desktop.Studio_0.1.41_x64-setup.exe",
-    "size": 4428474
+    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.42/Desktop.Studio_0.1.42_x64-setup.exe",
+    "name": "Desktop.Studio_0.1.42_x64-setup.exe",
+    "size": 4433690
   },
-  "downloads": 180,
+  "downloads": 182,
   "highlights": {
-    "version": "0.1.41",
+    "version": "0.1.42",
     "ar": [
-      "الذاكرة تعود إلى مستواها بعد تجربة خلفيات الفيديو أو فتح البرنامج وإغلاقه أو تعديل سطح المكتب",
-      "زجاج حقيقي للنوتش: يضبّب الخلفية المتحركة من ورائه ويتبع حركتها",
-      "حواف النوتش قطعة واحدة ومتطابقة من الجانبين، وأشرطة الموسيقى أخف على المعالج"
+      "تغيير الصوت في النوتش صار سلسًا: الشريط والرقم ومكبر الصوت تتحرك معًا فور الضغط",
+      "احذف عدة مجموعات دفعة واحدة أو بمفتاح Delete، وزر في كل ودجت يفتح بطاقته في المعرض",
+      "يتوقف البرنامج عن إعادة ترتيب الأيقونات عند إطفاء الشاشة، ويبقى سريع الاستجابة ونافذته مغلقة"
     ],
     "en": [
-      "Memory returns to its level after trying video wallpapers, opening and closing the app, or editing the desktop",
-      "Real glass for the notch: it blurs a moving wallpaper behind it and follows its motion",
-      "The notch’s edges are one piece and match on both sides, and the music bars are lighter on the processor"
+      "Changing the volume is smooth in the notch: the bar, the number and the speaker move together at once",
+      "Delete several groups in one go or with the Delete key, and open any widget’s card in the gallery with one button",
+      "The app no longer keeps re-arranging icons while the monitors are off, and stays quick with its window closed"
     ]
   }
 }
