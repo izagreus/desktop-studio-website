@@ -36,7 +36,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
   const left = () => mmss(Math.max(0, Math.ceil((st.end - Date.now()) / 1000)));
 
   function closed() {
-    if (st.act === "volume") return `<div class="nx-note vol">${solid("sound")}<i style="--v:${st.vol}%"></i><b dir="ltr">${st.vol}%</b></div>`;
+    if (st.act === "volume") return `<div class="nx-note vol" dir="ltr">${solid("sound")}<i style="--v:${st.vol}%"></i><b dir="ltr">${st.vol}%</b></div>`;
     if (st.act === "mic") return `<div class="nx-note"><span class="amber">${ln("mic")}</span>${T("Microphone", "الميكروفون")} · <bdi>Discord</bdi></div>`;
     if (st.act === "download") return `<div class="nx-note"><span class="blue">${ln("down")}</span><bdi>Guide.pdf</bdi><b>${T("Downloaded", "اكتمل التنزيل")}</b></div>`;
     if (st.end) return `<div class="nx-bar">${clock()}<span class="nx-tm amber">${ln("timer")}<b dir="ltr" data-left>${left()}</b></span>${sky()}</div>`;
@@ -44,7 +44,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
     return `<div class="nx-bar">${st.mode === "notch" ? clock() + cover() : cover() + clock()}<span class="nx-title">${T(song()[0], song()[1])}</span>${bars()}${st.mode === "notch" ? sky() : ""}</div>`;
   }
   const tools = () => `<div class="nx-tools">${btn("go:tools", ln("tools"), T("Quick controls", "التحكم السريع"))}${btn("go:shelf", ln("shelf") + (st.files.length ? `<sup>${st.files.length}</sup>` : ""), T("File shelf", "رف الملفات"))}${btn("go:timer", ln("timer"), T("Timer", "المؤقت"))}</div>`;
-  const vol = () => `<div class="nx-line">${solid(st.vol ? "sound" : "off")}${range("vol", st.vol, T("Volume", "مستوى الصوت"))}<bdi dir="ltr" data-v="vol">${st.vol}%</bdi></div>`;
+  const vol = () => `<div class="nx-line" dir="ltr">${solid(st.vol ? "sound" : "off")}${range("vol", st.vol, T("Volume", "مستوى الصوت"))}<bdi dir="ltr" data-v="vol">${st.vol}%</bdi></div>`;
   const head = (t) => `<div class="nx-head">${btn("go:main", ln("back"), T("Back", "رجوع"), "back")}<strong>${t}</strong></div>`;
   const PANEL = {
     main: () => {
@@ -53,7 +53,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
       <div class="nx-song">${cover("big")}<p><strong>${T(song()[0], song()[1])}</strong><small>${T(song()[2], song()[3])}</small></p>${n ? keys : bars()}</div>
       <div class="nx-line seek" dir="ltr"><bdi data-v="pos">${mmss(st.pos)}</bdi>${range("pos", st.pos, T("Song position", "موضع الأغنية"), song()[4])}<bdi>${mmss(song()[4])}</bdi></div>${n ? "" : keys}${vol()}${n ? "" : tools()}`;
     },
-    tools: () => `${head(T("Quick controls", "التحكم السريع"))}<div class="nx-row"><span>${T("Sound output", "مخرج الصوت")}</span><em>${T("Headphones", "سماعات الرأس")}</em></div>${vol()}<div class="nx-line">${ln("sun")}${range("light", st.light, T("Brightness", "السطوع"))}<bdi dir="ltr" data-v="light">${st.light}%</bdi></div>`,
+    tools: () => `${head(T("Quick controls", "التحكم السريع"))}<div class="nx-row"><span>${T("Sound output", "مخرج الصوت")}</span><em>${T("Headphones", "سماعات الرأس")}</em></div>${vol()}<div class="nx-line" dir="ltr">${ln("sun")}${range("light", st.light, T("Brightness", "السطوع"))}<bdi dir="ltr" data-v="light">${st.light}%</bdi></div>`,
     timer: () => `${head(T("Timer", "المؤقت"))}<div class="nx-count" dir="ltr" data-left>${st.end ? left() : "25:00"}</div><div class="nx-times">${st.end ? `<button type="button" data-k="stop">${T("Stop timer", "إيقاف المؤقت")}</button>` : [5, 15, 25].map((m) => `<button type="button" data-k="t:${m}">${T(`${m} min`, `${m} دقيقة`).replace("5 دقيقة", m === 5 ? "5 دقائق" : "5 دقيقة")}</button>`).join("")}</div>`,
     shelf: () => `${head(T("File shelf", "رف الملفات"))}<ul class="nx-files">${st.files.map((f) => `<li><img src="${srcOf(f)}" width="64" height="64" alt=""><bdi>${nameOf(f)}</bdi>${btn(`rm:${f}`, ln("x"), T("Take off the shelf", "إزالة من الرف"))}</li>`).join("") || `<li class="dim">${T("The shelf is empty", "الرف فارغ")}</li>`}</ul><p class="nx-hint">${T("Drag files here, then out into any app. The files themselves do not move.", "اسحب الملفات إلى هنا، ثم أفلتها في أي تطبيق. تبقى الملفات نفسها في مكانها.")}</p>`,
   };
