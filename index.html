@@ -33,17 +33,17 @@
   <div><button type="button" class="needs-js" data-lang lang="ar">العربية</button><a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener">Microsoft Store</a></div>
 </header>
 <main>
-<div class="tour" data-at="mess">
-  <div class="scene"><div id="desk"></div><div class="shade"></div></div>
+<div class="tour">
+  <div class="scene"><div id="desk"></div><div class="shade side"></div><div class="shade low"></div><div class="shade wall"></div>
 
-  <section class="step hero now" id="start" data-f="mess"><div class="say">
+  <section class="step hero now" data-f="mess"><div class="say">
     <h1><span class="en">Your Windows desktop, sorted.</span><span class="ar">سطح مكتبك، كما ينبغي أن يكون.</span></h1>
     <p><span class="en">Desktop Studio groups your icons, keeps new ones in order, and puts everyday tools within reach. Only the icons move. Your files stay where they are.</span><span class="ar">يجمع Desktop Studio أيقوناتك في مجموعات، ويحافظ على ترتيب الجديد منها، ويضع أدواتك اليومية في متناولك. الأيقونات وحدها تتحرك، أما ملفاتك فتبقى في أماكنها.</span></p>
     <div class="row"><a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener"><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a><button class="btn quiet needs-js" type="button" data-go="groups"><span class="en">Arrange this desktop</span><span class="ar">رتّب سطح المكتب هذا</span></button></div>
     <small><span class="en">Free for Windows 10 and 11</span><span class="ar">مجاني لنظامَي Windows 10 وWindows 11</span></small>
   </div></section>
 
-  <section class="step end" id="groups" data-f="groups"><div class="say">
+  <section class="step end" data-f="groups"><div class="say">
     <h2><span class="en">New icons sort themselves</span><span class="ar">الأيقونات الجديدة ترتّب نفسها</span></h2>
     <p><span class="en">Smart Groups collect the kinds of icons you choose. Install a game and its shortcut joins Games. Move an icon yourself and it stays there.</span><span class="ar">تستقبل المجموعات الذكية أنواع الأيقونات التي تختارها. ثبّت لعبة فينضم اختصارها إلى مجموعة الألعاب. وانقل أيقونة بنفسك فتبقى حيث وضعتها.</span></p>
     <div class="adds needs-js"></div>
@@ -51,7 +51,7 @@
     <button class="text needs-js" type="button" data-go="start"><span class="en">Back to the mess</span><span class="ar">العودة إلى الفوضى</span></button>
   </div></section>
 
-  <section class="step start" id="widgets" data-f="widgets"><div class="say">
+  <section class="step start" data-f="widgets"><div class="say">
     <h2><span class="en">One look at the desktop is enough</span><span class="ar">نظرة واحدة إلى سطح المكتب تكفي</span></h2>
     <p><span class="en">See the time, your calendar, the weather and how hard your PC is working. Set the volume of each app. Open recent downloads. Widgets share the grid with your icons, so they never cover them.</span><span class="ar">اطّلع على الوقت والتقويم والطقس وأداء جهازك، واضبط صوت كل تطبيق على حدة، وافتح أحدث التنزيلات. تتقاسم الأدوات الشبكة مع أيقوناتك فلا تغطيها.</span></p>
     <div class="opt needs-js"><h3><span class="en">Clock style</span><span class="ar">شكل الساعة</span></h3><div class="pick" role="radiogroup" data-clock data-al="Clock style|شكل الساعة"></div></div>
@@ -59,20 +59,26 @@
     <small><span class="en">Weather and PC readings here are examples.</span><span class="ar">بيانات الطقس والجهاز هنا أمثلة للتوضيح.</span></small>
   </div></section>
 
-  <section class="step low" id="notch" data-f="notch"><div class="say">
+  <section class="step low" data-f="notch"><div class="say">
     <h2><span class="en">Notch: controls where you glance first</span><span class="ar">Notch: التحكم في أعلى الشاشة</span></h2>
     <p><span class="en">Change the song or the volume, start a timer, or set files aside for later. You also see when an app is using your microphone. Prefer it floating? Switch to Island.</span><span class="ar">بدّل الأغنية أو اضبط الصوت، أو شغّل مؤقتًا، أو ضع ملفات جانبًا لوقت لاحق. ويظهر لك أيضًا متى يستخدم تطبيقٌ الميكروفون. وإن فضّلته عائمًا فاختر Island.</span></p>
     <div class="pick needs-js" role="radiogroup" data-mode data-al="Shape|الشكل"><button type="button" role="radio" aria-checked="true" data-v="notch">Notch</button><button type="button" role="radio" aria-checked="false" data-v="island">Island</button></div>
     <div class="pick needs-js" role="radiogroup" data-acts data-al="Try it|جرّبه"></div>
   </div></section>
 
-  <section class="step end" id="look" data-f="wall"><div class="say">
+  <section class="step end" data-f="wall"><div class="say">
     <h2><span class="en">At home on any wallpaper</span><span class="ar">ينسجم مع أي خلفية</span></h2>
     <p><span class="en">Use your own picture or video, a built-in scene, or Wallpaper Engine. The glass takes its tone from what is behind it.</span><span class="ar">استخدم صورة أو فيديو من اختيارك، أو أحد المشاهد المدمجة، أو Wallpaper Engine. ويأخذ الزجاج درجته اللونية مما خلفه.</span></p>
     <div class="walls needs-js" role="radiogroup" data-walls data-al="Wallpaper|الخلفية"></div>
     <small class="needs-js" data-wall-name></small>
     <a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener"><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a>
   </div></section>
+  </div>
+  <i class="spot" id="start" style="--n:0"></i>
+  <i class="spot" id="groups" style="--n:1"></i>
+  <i class="spot" id="widgets" style="--n:2"></i>
+  <i class="spot" id="notch" style="--n:3"></i>
+  <i class="spot" id="look" style="--n:4"></i>
 </div>
 
 <div id="more">

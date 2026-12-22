@@ -33,7 +33,7 @@ function calendar(o) {
 }
 const weather = () => `<div class="wg-wx"><div>${SKY}<b dir="ltr">18°</b><p><strong>${T("Baghdad", "بغداد")}</strong><span>${T("Partly cloudy", "غائم جزئيًا")}</span></p></div><ul>${[[4, SUN, "21° 8°"], [5, CLOUD, "19° 10°"], [6, RAIN, "16° 9°"]].map(([k, i, r]) => `<li>${new Intl.DateTimeFormat(isAr() ? "ar" : "en", { weekday: isAr() ? "long" : "short" }).format(new Date(2026, 10, 1 + k))}${pic(i)}<bdi dir="ltr">${r}</bdi></li>`).join("")}</ul></div>`;
 const usage = () => `<div class="wg-use" dir="ltr"><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 8 14 16 15 24 11 32 13 40 12 48 16 56 15 64 19 72 21 80 18 88 19 96 14 104 15 112 11 120 12" stroke="#ffffff80"/><path d="M0 24 8 20 16 21 24 18 32 20 40 19 48 23 56 25 64 26 72 23 80 21 88 18 96 19 104 20 112 22 120 23" stroke="var(--accent)"/></svg>${[["CPU", "61°", 27], ["GPU", "52°", 46], ["RAM", "18.6 / 32 GB", 58]].map(([n, s, v]) => `<p><b>${n}</b><small>${s}</small><em>${v}%</em><i style="--v:${v}%"></i></p>`).join("")}</div>`;
-const mixer = () => `<div class="wg-mix">${[["web", 64], ["chat", 80], ["racing", 45]].map(([a, v]) => `<label><img src="${srcOf(a)}" width="96" height="96" alt=""><span>${nameOf(a)}</span><input type="range" min="0" max="100" value="${v}" style="--v:${v}%" aria-label="${T(`${nameOf(a)} volume (sample)`, `مستوى صوت ${nameOf(a)} (مثال)`)}">${SPEAKER}</label>`).join("")}</div>`;
+const mixer = () => `<div class="wg-mix">${[["web", 64], ["chat", 80], ["racing", 45]].map(([a, v]) => `<label><img src="${srcOf(a)}" width="96" height="96" alt=""><span>${nameOf(a)}</span><span class="rg" style="--v:${v}%"><input type="range" min="0" max="100" value="${v}" aria-label="${T(`${nameOf(a)} volume (sample)`, `مستوى صوت ${nameOf(a)} (مثال)`)}"></span>${SPEAKER}</label>`).join("")}</div>`;
 const folder = () => `<div class="wg-fold"><strong><img src="${srcOf("downloads")}" width="96" height="96" alt="">${nameOf("downloads")}</strong>${["budget", "ideas", "notes"].map((f) => `<span><img src="${srcOf(f)}" width="96" height="96" alt="">${nameOf(f)}</span>`).join("")}</div>`;
 const KIND = { clock, calendar, weather, usage, mixer, folder };
 
@@ -42,7 +42,7 @@ export function widget(kind, opts = {}) {
   const w = el("div", `wg wg-k-${kind}`); let o = { ...opts }, last = "";
   const draw = () => { last = time(); w.innerHTML = KIND[kind](o); };
   w.set = (n) => { o = { ...o, ...n }; draw(); };
-  w.addEventListener("input", (e) => e.target.style.setProperty("--v", `${e.target.value}%`));
+  w.addEventListener("input", (e) => e.target.parentNode.style.setProperty("--v", `${e.target.value}%`));
   if (kind === "clock") { let id = 0; watchSeen(w, (v) => { clearInterval(id); if (v) { if (last !== time()) draw(); id = setInterval(() => { if (last !== time()) draw(); }, 5000); } }); }
   onLang(draw); draw();
   return w;

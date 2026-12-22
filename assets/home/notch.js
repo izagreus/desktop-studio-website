@@ -32,7 +32,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
   const cover = (c = "") => `<i class="nx-art s${st.song} ${st.playing ? "" : "still"} ${c}" aria-hidden="true"></i>`;
   const bars = () => `<span class="nx-bars ${st.playing ? "" : "still"}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
   const sky = () => `<span class="nx-sky" dir="ltr">${SKY}18°</span>`, clock = () => `<b dir="ltr" data-now>${time()}</b>`;
-  const range = (k, v, label, max = 100) => `<input type="range" data-r="${k}" min="0" max="${max}" value="${v}" style="--v:${(v / max) * 100}%" aria-label="${label}">`;
+  const range = (k, v, label, max = 100) => `<span class="rg" style="--v:${(v / max) * 100}%"><input type="range" data-r="${k}" min="0" max="${max}" value="${v}" aria-label="${label}"></span>`;
   const left = () => mmss(Math.max(0, Math.ceil((st.end - Date.now()) / 1000)));
 
   function closed() {
@@ -85,7 +85,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
     draw(); (inner.querySelector(`[data-k="${b.dataset.k}"]`) ?? inner.querySelector("button"))?.focus({ preventScroll: true });
   });
   box.addEventListener("input", (e) => {
-    const i = e.target, k = i.dataset.r; st[k] = +i.value; i.style.setProperty("--v", `${(i.value / i.max) * 100}%`); if (k === "vol") onVolume(st.vol);
+    const i = e.target, k = i.dataset.r; st[k] = +i.value; i.parentNode.style.setProperty("--v", `${(i.value / i.max) * 100}%`); if (k === "vol") onVolume(st.vol);
     const o = inner.querySelector(`[data-v="${k}"]`); if (o) o.textContent = k === "pos" ? mmss(st.pos) : `${st[k]}%`;
   });
   // Time passes only while it is on screen.
@@ -94,7 +94,7 @@ export function notch(host, { mode = "notch", act = "music", room = () => 1e4, o
     clearInterval(id); box.classList.toggle("off", !v); if (!v) return;
     id = setInterval(() => {
       if (document.hidden) return;
-      if (st.playing && !drag) { st.pos += 1; if (st.pos >= song()[4]) { st.song = (st.song + 1) % SONGS.length; st.pos = 0; draw(); return; } const r = inner.querySelector('[data-r="pos"]'); if (r) { r.value = st.pos; r.style.setProperty("--v", `${(st.pos / r.max) * 100}%`); inner.querySelector('[data-v="pos"]').textContent = mmss(st.pos); } }
+      if (st.playing && !drag) { st.pos += 1; if (st.pos >= song()[4]) { st.song = (st.song + 1) % SONGS.length; st.pos = 0; draw(); return; } const r = inner.querySelector('[data-r="pos"]'); if (r) { r.value = st.pos; r.parentNode.style.setProperty("--v", `${(st.pos / r.max) * 100}%`); inner.querySelector('[data-v="pos"]').textContent = mmss(st.pos); } }
       if (st.end) { if (st.end <= Date.now()) { st.end = 0; draw(); } else inner.querySelectorAll("[data-left]").forEach((n) => { n.textContent = left(); }); }
       inner.querySelectorAll("[data-now]").forEach((n) => { if (n.textContent !== time()) n.textContent = time(); });
     }, 1000);

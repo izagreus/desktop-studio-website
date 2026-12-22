@@ -1,6 +1,7 @@
 // The Windows desktop of the home page: before (icons as Windows leaves them) and after (Smart Groups, widgets, Notch).
 // It fills its box: groups run from one side, widgets from the other. Everything is laid out in virtual pixels and
-// scaled by one transform; only transform and opacity animate, and only while something is being arranged.
+// scaled by one transform. The page says how far the visitor has come (go), and each part is drawn at that point
+// between two chapters, so the motion follows the hand. Only transform and opacity change.
 import { el, watchSeen, GROUPS, IMG, nameOf, srcOf, isApp, onLang, T, isAr, line, time, day } from "./kit.js";
 import { widget } from "./widgets.js";
 import { notch } from "./notch.js";
@@ -30,6 +31,12 @@ const copy = () => Object.fromEntries(Object.entries(START).map(([k, v]) => [k, 
 /** Always the same mess, whatever order the icons are in. */
 const jumble = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; };
 const PINNED = { false: ["explorer", "maps", "msstore", "web", "chat", "store"], true: ["explorer", "maps", "msstore", "web"] }, RUNNING = { explorer: 2, web: 1, chat: 1 };
+/** What each chapter shows: icons and groups, widgets, the Notch, the shade behind the text. */
+export const CHAPTERS = ["mess", "groups", "widgets", "notch", "wall"];
+const POSE = { mess: { set: 0, wid: 0, up: 0 }, groups: { set: 1, wid: 0, up: 1 }, widgets: { set: 0, wid: 1, up: 1 }, notch: { set: 0, wid: 0, up: 1 }, wall: { set: 1, wid: 0, up: 1 } };
+const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+/** From a to b: what comes starts while the last of what leaves is still there, so the desktop is never empty. */
+export const cross = (a, b, t) => (a === b ? a : a > b ? 1 - ease(t / 0.62) : ease((t - 0.36) / 0.6));
 const TRAY = {
   up: "M6 15l6-6 6 6", wifi: "M3 9.5a13 13 0 0 1 18 0M6.2 13a8.5 8.5 0 0 1 11.6 0M9.3 16.5a4 4 0 0 1 5.4 0M12 19.5h.01", bell: "M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4",
   sound: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11", mute: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.8l4.5 4.5M20.5 9.8 16 14.3", find: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21",
@@ -38,8 +45,9 @@ const TRAY = {
 export function desk(host, { onChange = () => {} } = {}) {
   host.classList.add("ds");
   const cam = el("div", "ds-cam"), say = el("p", "sr"); say.setAttribute("aria-live", "polite"); host.append(cam, say);
-  const st = { on: false, focus: "mess", items: copy(), loose: null, sel: null, wall: null, look: { clock: { face: "digital" }, calendar: { hijri: false } } };
-  let L = null, icons = new Map(), boxes = new Map(), wids = [], isle = null, frames = {}, settle = 0, wait = 0;
+  const st = { on: false, focus: "mess", x: 0, items: copy(), loose: null, sel: null, wall: null, look: { clock: { face: "digital" }, calendar: { hijri: false } } };
+  let L = null, icons = new Map(), boxes = new Map(), wids = [], isle = null, frames = {}, wait = 0, floor = 0.001;
+  const slides = new Map(); // what is still gliding to its place: node -> [dx, dy]
   const ids = () => L.cols.flatMap((c) => c[1]);
   const mx = (x, w) => (isAr() ? L.W - x - w : x); // an Arabic Windows desktop runs from the right
   function put(n, x, y, w, h) {
@@ -55,11 +63,13 @@ export function desk(host, { onChange = () => {} } = {}) {
     for (const [k, x, y, h] of L.widgets) { const n = widget(k, st.look[k]); n.classList.add("ds-wg", "glass"); wids.push([n, x, y, h, k]); cam.append(n); }
     for (const id of ids()) st.items[id].forEach(icon);
     cam.append(el("div", "ds-bar"));
-    const h = el("div", "ds-notch"); cam.append(h); isle = notch(h, { mode: isle?.modeNow ?? "notch", room: () => L.W - 36, onVolume: tray });
+    const h = nook = el("div", "ds-notch"); cam.append(h); isle = notch(h, { mode: isle?.modeNow ?? "notch", room: () => L.W - 36, onVolume: tray }); quiet();
   }
+  /** Only what the chapter shows can be reached with the keyboard or the mouse. */
+  function quiet() { const f = st.focus; wids.forEach((w) => { w[0].inert = f !== "widgets"; }); if (nook) nook.inert = f === "mess"; }
   function icon(id) {
     const n = el("div", `ds-ico${isApp(id) ? " lnk" : ""}`, `<i><img src="${srcOf(id)}" width="96" height="96" alt="" draggable="false" decoding="async"></i><small></small>`);
-    n.dataset.id = id; n.style.setProperty("--d", `${(jumble(id) % 12) * 22}ms`); n.lastChild.textContent = nameOf(id); icons.set(id, n); cam.append(n); return n;
+    n.dataset.id = id; n.lastChild.textContent = nameOf(id); icons.set(id, n); cam.append(n); return n;
   }
   function tray(v) { const s = cam.querySelector(".tb-sound"); if (s) s.innerHTML = line(v ? TRAY.sound : TRAY.mute); }
   function bar() {
@@ -93,21 +103,44 @@ export function desk(host, { onChange = () => {} } = {}) {
     });
     return out;
   }
-  /** Puts everything in its place. Without `anim` it is there at once: a new size or language never plays an animation
-   *  over positions that no longer exist. */
-  function place(anim = false) {
-    clearTimeout(settle); cam.classList.toggle("anim", anim); if (anim) settle = setTimeout(() => cam.classList.remove("anim"), 1200);
-    host.classList.toggle("on", st.on); frames = flow().out; const m = st.on ? null : mess();
+  /** Works out where everything belongs. With `glide` the parts move there; without it they are there at once, so a
+   *  new size or language never plays a motion over positions that no longer exist. */
+  let spots = new Map();
+  function place(glide = false) {
+    const old = spots, m = mess(); frames = flow().out; spots = new Map(); if (!glide) slides.clear();
     for (const [id, g] of boxes) {
-      const [x, y, w, h] = frames[id]; put(g, x, y, w, h);
+      const [x, y, w, h] = frames[id]; put(g, x, y, w, h); spots.set(g, { b: [mx(x, w), y] });
       st.items[id].forEach((a, i) => {
-        const n = icons.get(a); if (!n) return;
-        if (st.loose === a) put(n, L.spot[0] + L.ox, L.spot[1]);
-        else if (st.on) put(n, x + L.pad + (i % 3) * L.cell[0], y + HEAD + Math.floor(i / 3) * L.cell[1] + 2);
-        else put(n, ...m[a]);
+        const n = icons.get(a); if (!n) return; const X = (v) => mx(v, L.cell[0]);
+        const b = st.loose === a ? [X(L.spot[0] + L.ox), L.spot[1]] : [X(x + L.pad + (i % 3) * L.cell[0]), y + HEAD + Math.floor(i / 3) * L.cell[1] + 2];
+        spots.set(n, { a: [X(m[a][0]), m[a][1]], b, late: (jumble(a) % 11) / 11 * 0.34, icon: true });
       });
     }
-    for (const [n, x, y, h] of wids) put(n, x + (L.narrow ? L.ox : L.W - L.w), y, L.ww, h);
+    for (const [n, x, y, h] of wids) { const X = x + (L.narrow ? L.ox : L.W - L.w); put(n, X, y, L.ww, h); spots.set(n, { b: [mx(X, L.ww), y], wid: true }); }
+    if (glide) for (const [n, s] of spots) { const o = old.get(n); if (o && (o.b[0] !== s.b[0] || o.b[1] !== s.b[1])) { const k = slides.get(n) ?? [0, 0]; slides.set(n, [k[0] + o.b[0] - s.b[0], k[1] + o.b[1] - s.b[1]]); } }
+    draw(); if (slides.size) run();
+  }
+  /** Draws the desktop at st.x: 0 is the mess, 1 the groups, 2 the widgets, and every point in between. */
+  function draw() {
+    const i = Math.min(CHAPTERS.length - 2, Math.floor(st.x)), t = st.x - i, A = POSE[CHAPTERS[i]], B = POSE[CHAPTERS[i + 1]], first = i === 0;
+    const rest = t === 0 || t === 1, px = L.s * devicePixelRatio;
+    const set = first ? ease((t - 0.3) / 0.6) : cross(A.set, B.set, t), wid = cross(A.wid, B.wid, t), side = isAr() ? -1 : 1, away = first ? 0 : (1 - set) * -28 * side;
+    for (const [n, s] of spots) {
+      if (n === d?.n && d.moved) continue;
+      const k = slides.get(n); let x = s.b[0], y = s.b[1], o = s.icon && first ? 1 : set;
+      if (s.icon && first) { const u = ease((t - s.late) / 0.66); x = s.a[0] + (x - s.a[0]) * u; y = s.a[1] + (y - s.a[1]) * u; }
+      else if (s.wid) { o = wid; x += (1 - wid) * 28 * side; } else x += away;
+      if (k) { x += k[0]; y += k[1]; } else if (rest) { x = Math.round(x * px) / px; y = Math.round(y * px) / px; } // whole screen pixels: sharp text
+      n.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; o = Math.max(floor, o).toFixed(3); if (n._o !== o) { n._o = o; n.style.opacity = o; }
+    }
+    const up = first ? ease((t - 0.45) / 0.5) : 1; if (nook) { nook.style.transform = `translate3d(0,${(-52 * (1 - up)).toFixed(2)}px,0)`; nook.style.opacity = Math.max(floor, up).toFixed(3); }
+  }
+  let crisp = 0, nook = null, raf = 0, last = 0;
+  function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+  function step(now) {
+    const k = Math.exp(-Math.min(50, now - last) / 85); last = now;
+    for (const [n, s] of slides) { s[0] *= k; s[1] *= k; if (Math.abs(s[0]) + Math.abs(s[1]) < 0.3) slides.delete(n); }
+    draw(); raf = slides.size ? requestAnimationFrame(step) : 0;
   }
   function size() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
@@ -116,6 +149,7 @@ export function desk(host, { onChange = () => {} } = {}) {
     host.classList.toggle("phone", L.narrow); host.style.setProperty("--s", s); cam.style.width = `${L.W}px`; cam.style.height = `${L.H}px`;
     const bw = Math.max(L.W, (L.H * 16) / 9); cam.style.setProperty("--bw", `${bw}px`); cam.style.setProperty("--bh", `${(bw * 9) / 16}px`); cam.style.setProperty("--bo", `${(L.W - bw) / 2}px`); cam.style.setProperty("--by", `${L.H - (bw * 9) / 16}px`);
     if (fresh) { build(); bar(); }
+    L.s = s; cam.classList.add("fresh"); clearTimeout(crisp); crisp = setTimeout(() => cam.classList.remove("fresh"), 150); // drawn again at the new size
     place(); isle.redraw(); if (fresh) onChange();
   }
   /* ---------- dragging, or tapping an icon and then a group ---------- */
@@ -138,12 +172,13 @@ export function desk(host, { onChange = () => {} } = {}) {
   cam.addEventListener("pointermove", (e) => {
     if (!d) return; const p = at(e); if (!d.moved && Math.hypot(p[0] - d.p[0], p[1] - d.p[1]) < 5) return;
     if (!d.moved) { d.moved = true; select(null); d.n.classList.add("held"); }
-    d.n.style.transform = `translate3d(${p[0] - L.cell[0] / 2}px,${p[1] - 32}px,0)`;
+    d.at = [p[0] - L.cell[0] / 2, p[1] - 32]; d.n.style.transform = `translate3d(${d.at[0]}px,${d.at[1]}px,0)`;
     const u = under(p); if (u !== d.hot) { boxes.get(d.hot)?.classList.remove("hot"); boxes.get(u)?.classList.add("hot"); d.hot = u; }
     if (onNotch(p) !== !!d.shelf) { d.shelf = onNotch(p); isle.near(d.shelf); }
   });
   const drop = (e) => {
-    if (!d) return; const { id, n, moved, hot, shelf } = d; d = null; n.classList.remove("held"); boxes.get(hot)?.classList.remove("hot");
+    if (!d) return; const { id, n, moved, hot, shelf, at: held } = d; d = null;
+    if (moved) { const s = spots.get(n).b; slides.set(n, [held[0] - s[0], held[1] - s[1]]); } // it glides from the hand n.classList.remove("held"); boxes.get(hot)?.classList.remove("hot");
     if (!moved) { select(st.sel === id ? null : id); return; }
     if (shelf) isle.keep(id);
     if (e.type === "pointercancel" || shelf) place(true); else move(id, under(at(e)));
@@ -161,23 +196,30 @@ export function desk(host, { onChange = () => {} } = {}) {
   onLang(() => { d = null; icons.forEach((n, id) => { n.classList.remove("held"); n.lastChild.textContent = nameOf(id); }); names(); bar(); place(); });
   function names() { boxes.forEach((g, id) => { g.querySelector("span").textContent = T(...GROUPS[id].n); }); }
   names(); const rebuilt = onChange; onChange = () => { names(); rebuilt(); };
-  let tick = 0; watchSeen(host, (v) => { clearInterval(tick); host.classList.toggle("off", !v); if (v) { clock(); tick = setInterval(clock, 5000); } });
+  let tick = 0; setTimeout(() => { floor = 0; draw(); }, 4000); watchSeen(host, (v) => { clearInterval(tick); host.classList.toggle("off", !v); if (v) { clock(); tick = setInterval(clock, 5000); } });
 
   return {
     get notch() { return isle; }, get narrow() { return L.narrow; }, has: (g) => boxes.has(g),
-    /** What the page is talking about: mess, groups, widgets, notch or wall. The rest steps aside. */
-    show(f) {
-      if (st.focus === f) return; st.focus = f; host.dataset.focus = f; clearTimeout(wait); st.loose = null; select(null);
-      const on = f !== "mess", turn = on !== st.on;
-      if (!on) { for (const [id] of ARRIVALS) { icons.get(id)?.remove(); icons.delete(id); for (const g in st.items) st.items[g] = st.items[g].filter((x) => x !== id); } }
-      st.on = on; place(turn);
+    /** How far the visitor has come, in chapters: 1.5 is half way from the groups to the widgets. */
+    go(x) {
+      st.x = Math.min(CHAPTERS.length - 1, Math.max(0, x)); const f = CHAPTERS[Math.round(st.x)];
+      if (f !== st.focus) {
+        st.focus = f; host.dataset.focus = f; st.on = f !== "mess"; host.classList.toggle("on", st.on); quiet(); select(null);
+        if (st.loose) { clearTimeout(wait); icons.get(st.loose)?.classList.remove("new"); st.loose = null; place(); return; }
+      }
+      draw();
+    },
+    /** Draws every state of the Notch once, unseen, while the page is still at rest: the first real one is then ready. */
+    warm() {
+      const h = el("div", "ds-notch warm"); h.inert = true; cam.append(h); const n = notch(h, { room: () => L.W - 36 }), list = ["music", "volume", "mic", "download", "shelf", "timer", "tools", "idle"]; let i = 0;
+      const next = () => { if (i < list.length) { n.act(list[i++]); setTimeout(next, 150); } else h.remove(); }; next();
     },
     look(kind, o) { Object.assign(st.look[kind], o); wids.filter((w) => w[4] === kind).forEach((w) => w[0].set(st.look[kind])); },
     wall(w) { cam.style.setProperty("--wall", w ? `url("${IMG}walls/${w}.webp")` : ""); cam.style.setProperty("--blur", w ? `url("${IMG}walls/${w}-b.webp")` : ""); },
     /** A new shortcut appears loose on the desktop, then its Smart Group takes it. */
     add(id, done) {
       const to = ARRIVALS.find((a) => a[0] === id)[1]; if (!boxes.has(to) || !st.on || home(id) || st.loose) return false;
-      select(null); st.items[to] = [...st.items[to], id]; st.loose = id; const n = icon(id); n.classList.add("new"); place();
+      select(null); st.items[to] = [...st.items[to], id]; st.loose = id; const n = icon(id); n.classList.add("new"); place(true);
       wait = setTimeout(() => {
         st.loose = null; place(true); boxes.get(to).classList.add("took"); say.textContent = T(`${nameOf(id)} was sorted into ${GROUPS[to].n[0]}`, `صُنّف ${nameOf(id)} ضمن ${GROUPS[to].n[1]}`); done(to);
         setTimeout(() => { n.classList.remove("new"); boxes.get(to)?.classList.remove("took"); }, 1400);
