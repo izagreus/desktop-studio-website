@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Desktop Studio</title><link rel="icon" href="../../icon.png">
+<script>try{var l=localStorage.getItem("lang")||(navigator.language.startsWith("ar")?"ar":"en"),t=localStorage.getItem("c-theme")}catch(e){l="en"}document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../shared/demo.css"><link rel="stylesheet" href="c.css">
+</head>
+<body>
+<a class="skip" href="#home"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+<header class="bar">
+  <a class="brand" href="#home"><img src="../../icon.png" width="20" height="20" alt="">Desktop Studio</a>
+  <button type="button" data-theme-btn data-al="Switch between light and dark|بدّل بين الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button type="button" data-lang></button>
+  <a class="btn accent" data-store>Microsoft Store</a>
+</header>
+<div class="shell">
+<nav class="nav" data-al="Sections|الأقسام">
+  <a href="#home" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="en">Home</span><span class="ar">الرئيسية</span></a>
+  <a href="#notch"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 5v3a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 8V5"/></svg><span class="en">Notch</span><span class="ar">النتوء</span></a>
+  <a href="#groups"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="en">Smart Groups</span><span class="ar">المجموعات الذكية</span></a>
+  <a href="#widgets"><svg viewBox="0 0 24 24"><path d="M4 4h7v9H4zM4 17h7v3H4zM15 4h5v4h-5zM15 12h5v8h-5z"/></svg><span class="en">Widgets</span><span class="ar">أدوات سطح المكتب</span></a>
+  <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2.2 2.2L15.5 10"/></svg><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
+  <a href="#system"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg><span class="en">Requirements</span><span class="ar">المتطلبات</span></a>
+  <a href="#help"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.1"/></svg><span class="en">Help</span><span class="ar">المساعدة</span></a>
+</nav>
+<main>
+  <section id="home">
+    <div class="lead"><h1><span class="en">Make your Windows desktop work for you.</span><span class="ar">اجعل سطح مكتب Windows كما تريده.</span></h1>
+    <p><span class="en">Desktop Studio groups your icons, adds widgets and gives the top of your screen a job. It looks at home on Windows and it is free.</span><span class="ar">يجمع Desktop Studio أيقوناتك في مجموعات، ويضيف أدوات مفيدة، ويستثمر أعلى الشاشة. ينسجم مع Windows، وهو مجاني.</span></p>
+    <div class="row"><a class="btn accent" data-store><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a><a class="btn" href="#system"><span class="en">Check requirements</span><span class="ar">راجع المتطلبات</span></a></div></div>
+    <div class="panel"><div class="d-home"></div>
+      <div class="switches">
+        <label><input type="checkbox" role="switch" data-sw="arrange"><i></i><span class="en">Arrange icons</span><span class="ar">ترتيب الأيقونات</span></label>
+        <label><input type="checkbox" role="switch" data-sw="w" checked><i></i><span class="en">Widgets</span><span class="ar">أدوات سطح المكتب</span></label>
+        <label><input type="checkbox" role="switch" data-sw="n" checked><i></i><span class="en">Notch</span><span class="ar">النتوء</span></label>
+        <p><span class="en">Sample icons. Each feature has its own switch in the app, too.</span><span class="ar">أيقونات للتوضيح. ولكل ميزة مفتاحها في التطبيق أيضًا.</span></p>
+      </div></div>
+  </section>
+
+  <section id="notch"><h2><span class="en">Notch</span><span class="ar">النتوء</span></h2>
+    <p class="sub"><span class="en">The time, the weather and your music at the top of the screen. Playback, volume, a timer and a file shelf open when you point at it.</span><span class="ar">الوقت والطقس والموسيقى أعلى الشاشة. ويظهر التشغيل والصوت والمؤقت ورف الملفات حين تضع المؤشر عليه.</span></p>
+    <div class="n-stage"><div class="host"></div></div>
+    <div class="card"><div><b><span class="en">Shape</span><span class="ar">الشكل</span></b><small><span class="en">Joined to the top edge, or floating</span><span class="ar">متصل بالحافة العليا أو عائم</span></small></div>
+      <div class="seg" role="radiogroup" data-mode data-al="Shape|الشكل"><button type="button" role="radio" aria-checked="true" data-v="notch"><span class="en">Notch</span><span class="ar">نتوء</span></button><button type="button" role="radio" aria-checked="false" data-v="island"><span class="en">Island</span><span class="ar">جزيرة</span></button></div></div>
+    <div class="card stack"><div><b><span class="en">Try what it shows</span><span class="ar">جرّب ما يعرضه</span></b><small><span class="en">Every notice can be turned off in the app</span><span class="ar">يمكن إيقاف أي تنبيه من التطبيق</span></small></div><div class="seg wrapx" role="radiogroup" data-acts data-al="Try what it shows|جرّب ما يعرضه"></div></div>
+  </section>
+
+  <section id="groups"><h2><span class="en">Smart Groups</span><span class="ar">المجموعات الذكية</span></h2>
+    <p class="sub"><span class="en">Each group receives the kinds of icons you choose. New icons join the right group; icons you place by hand stay put.</span><span class="ar">تستقبل كل مجموعة أنواع الأيقونات التي تختارها. تنضم الأيقونات الجديدة إلى مجموعتها، وتبقى الأيقونات التي تضعها بيدك في مكانها.</span></p>
+    <div class="d-groups"></div>
+    <div class="card"><div><b><span class="en">Auto-sort new icons</span><span class="ar">تصنيف الأيقونات الجديدة تلقائيًا</span></b><small data-auto-note></small></div><label class="solo"><input type="checkbox" role="switch" checked data-auto data-al="Auto-sort new icons|تصنيف الأيقونات الجديدة تلقائيًا"><i></i></label></div>
+    <div class="card stack"><div><b><span class="en">Add an icon to the desktop</span><span class="ar">أضف أيقونة إلى سطح المكتب</span></b><small><span class="en">Or drag any icon to another group</span><span class="ar">أو اسحب أي أيقونة إلى مجموعة أخرى</span></small></div><div class="adds"></div></div>
+  </section>
+
+  <section id="widgets"><h2><span class="en">Widgets</span><span class="ar">أدوات سطح المكتب</span></h2>
+    <p class="sub"><span class="en">Seven kinds. They sit on the icon grid and keep their own space.</span><span class="ar">سبعة أنواع تستقر على شبكة الأيقونات وتحتفظ بمساحتها.</span></p>
+    <div class="gallery"><div class="kinds" role="radiogroup" data-kinds data-al="Widget|الأداة"></div><div class="show"></div></div>
+    <div class="card" data-opt="clock"><div><b><span class="en">Clock style</span><span class="ar">شكل الساعة</span></b><small><span class="en">Six of the ten styles</span><span class="ar">ستة من عشرة أشكال</span></small></div><div class="seg wrapx" role="radiogroup" data-clock data-al="Clock style|شكل الساعة"></div></div>
+    <div class="card" data-opt="calendar" hidden><div><b><span class="en">Month</span><span class="ar">الشهر</span></b><small><span class="en">Hijri dates follow Umm al-Qura</span><span class="ar">التاريخ الهجري وفق تقويم أم القرى</span></small></div><div class="seg" role="radiogroup" data-cal data-al="Month|الشهر"><button type="button" role="radio" aria-checked="true" data-v="g"><span class="en">Gregorian</span><span class="ar">ميلادي</span></button><button type="button" role="radio" aria-checked="false" data-v="h"><span class="en">Hijri</span><span class="ar">هجري</span></button></div></div>
+    <div class="card"><div><b><span class="en">Colour</span><span class="ar">اللون</span></b><small><span class="en">Any colour, or taken from the wallpaper</span><span class="ar">أي لون، أو لون مأخوذ من الخلفية</span></small></div><div class="sw" role="radiogroup" data-colors data-al="Colour|اللون"></div></div>
+  </section>
+
+  <section class="app"><h2><span class="en">The app</span><span class="ar">التطبيق</span></h2><p class="sub"><span class="en">Change everything with a live preview, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> and edit on the desktop itself.</span><span class="ar">غيّر كل شيء مع معاينة حية، أو اضغط <kbd dir="ltr">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd> للتعديل على سطح المكتب نفسه.</span></p>
+    <img src="../shared/img/shot-app.webp" width="1600" height="1000" loading="lazy" data-alt="The Desktop Studio window with a live preview of the desktop|نافذة Desktop Studio مع معاينة حية لسطح المكتب"></section>
+
+  <section id="privacy"><h2><span class="en">Privacy</span><span class="ar">الخصوصية</span></h2><div class="list" data-privacy></div><p class="sub"><a href="../../privacy.html"><span class="en">Read the privacy policy</span><span class="ar">اقرأ سياسة الخصوصية</span></a></p></section>
+  <section id="system"><h2><span class="en">Requirements</span><span class="ar">المتطلبات</span></h2><div class="list spec" data-needs></div></section>
+  <section id="help"><h2><span class="en">Help</span><span class="ar">المساعدة</span></h2><div data-faq></div></section>
+  <section class="get"><img src="../../icon.png" width="72" height="72" alt=""><div><h2><span class="en">Desktop Studio is free</span><span class="ar">Desktop Studio مجاني</span></h2>
+    <p><a data-exe href="https://github.com/izagreus/desktop-studio/releases"><span class="en">Direct installer</span><span class="ar">المثبّت المباشر</span></a> <span class="en">version</span><span class="ar">الإصدار</span> <bdi data-rel="version"></bdi>, <bdi data-rel="size"></bdi>. <span class="en">Downloaded <bdi data-rel="downloads"></bdi> times from GitHub.</span><span class="ar">نُزّل <bdi data-rel="downloads"></bdi> مرة من GitHub.</span></p></div>
+    <a class="btn accent" data-store><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a></section>
+  <footer><span>© 2026 <a href="https://nezerostudio.com">Nezero Studio</a></span><a href="https://github.com/izagreus/desktop-studio">GitHub</a></footer>
+</main></div>
+<script type="module" src="c.js"></script>
+</body></html>

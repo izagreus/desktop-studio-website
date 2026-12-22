@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Desktop Studio</title><link rel="icon" href="../../icon.png">
+<script>try{var l=localStorage.getItem("lang")||(navigator.language.startsWith("ar")?"ar":"en")}catch(e){l="en"}document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..600&display=swap">
+<link rel="stylesheet" href="../shared/demo.css"><link rel="stylesheet" href="b.css">
+</head>
+<body>
+<a class="skip" href="#after"><span class="en">Skip the demo</span><span class="ar">تخطَّ العرض</span></a>
+<header class="top">
+  <a class="brand" href="#s0"><img src="../../icon.png" width="28" height="28" alt=""><span>Desktop Studio</span></a>
+  <div><button type="button" data-lang></button><a class="btn" data-store>Microsoft Store</a></div>
+</header>
+<main>
+<div class="tour">
+  <div class="scene"><div id="desk"></div><div class="scrim"></div></div>
+  <section class="step hero" id="s0" data-f="mess"><div class="say">
+    <h1><span class="en">One click from this mess to a desktop you like.</span><span class="ar">نقرة واحدة تفصلك عن سطح مكتب مرتّب.</span></h1>
+    <p><span class="en">Desktop Studio arranges the icons on your Windows desktop. Your files stay exactly where they are.</span><span class="ar">يرتّب Desktop Studio أيقونات سطح مكتبك في Windows، وتبقى ملفاتك في أماكنها تمامًا.</span></p>
+    <div class="row"><button class="btn blue" type="button" data-go="s1"><span class="en">Arrange this desktop</span><span class="ar">رتّب سطح المكتب هذا</span></button><a class="btn" data-store><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a></div>
+    <small><span class="en">Free, for Windows 10 and 11. The desktop behind this text is a working demo.</span><span class="ar">مجاني، لنظامَي Windows 10 و11. سطح المكتب خلف هذا النص عرض تفاعلي.</span></small>
+  </div></section>
+  <section class="step end" id="s1" data-f="groups"><div class="say">
+    <h2><span class="en">Smart Groups keep it that way.</span><span class="ar">مجموعات ذكية تحافظ على الترتيب.</span></h2>
+    <p><span class="en">Every group takes the kinds of icons you choose. Install something and watch where it goes, or drag an icon yourself.</span><span class="ar">تستقبل كل مجموعة أنواع الأيقونات التي تختارها. أضف شيئًا وشاهد أين يذهب، أو اسحب أيقونة بنفسك.</span></p>
+    <div class="adds"></div>
+    <button class="text" type="button" data-go="s0"><span class="en">Make it messy again</span><span class="ar">أعد الفوضى</span></button>
+  </div></section>
+  <section class="step start" id="s2" data-f="widgets"><div class="say">
+    <h2><span class="en">Widgets that belong on the desktop.</span><span class="ar">أدوات مكانها سطح المكتب.</span></h2>
+    <p><span class="en">Clock, calendar, weather, PC usage, sound mixer, folders and PC parts. Each takes its own space on the icon grid, so nothing hides beneath it.</span><span class="ar">ساعة وتقويم وطقس واستهلاك الجهاز ومازج صوت ومجلدات وقطع الجهاز. تأخذ كل أداة مساحتها على شبكة الأيقونات، فلا يختفي شيء تحتها.</span></p>
+    <h3><span class="en">Try a clock style</span><span class="ar">جرّب شكلًا للساعة</span></h3><div class="chips" role="radiogroup" data-clock data-al="Clock style|شكل الساعة"></div>
+    <small><span class="en">Six of ten styles. Weather and PC readings here are samples.</span><span class="ar">ستة من عشرة أشكال. بيانات الطقس والجهاز هنا للتوضيح.</span></small>
+  </div></section>
+  <section class="step low" id="s3" data-f="notch"><div class="say">
+    <h2><span class="en">And a notch that does something.</span><span class="ar">ونتوء له فائدة حقيقية.</span></h2>
+    <p><span class="en">Music, volume, downloads, a timer, a shelf for files, and a sign when an app uses your microphone. Point at it, or pick one.</span><span class="ar">موسيقى وصوت وتنزيلات ومؤقت ورف للملفات، وإشارة حين يستخدم تطبيق الميكروفون. مرّر المؤشر عليه أو اختر من هنا.</span></p>
+    <div class="chips" role="radiogroup" data-acts data-al="Try the notch|جرّب النتوء"></div>
+    <div class="chips" role="radiogroup" data-mode data-al="Shape|الشكل"><button type="button" role="radio" aria-checked="true" data-v="notch"><span class="en">Notch</span><span class="ar">نتوء</span></button><button type="button" role="radio" aria-checked="false" data-v="island"><span class="en">Island</span><span class="ar">جزيرة</span></button></div>
+  </div></section>
+  <section class="step end" id="s4" data-f="groups"><div class="say">
+    <h2><span class="en">Change the wallpaper. The glass follows.</span><span class="ar">غيّر الخلفية، والزجاج يتبعها.</span></h2>
+    <p><span class="en">Ten built-in scenes, your own pictures and videos, or Wallpaper Engine. Motion pauses while a game or a maximised window covers the desktop.</span><span class="ar">عشرة مشاهد مدمجة، أو صورك وفيديوهاتك، أو Wallpaper Engine. وتتوقف الحركة حين تغطي لعبة أو نافذة مكبّرة سطح المكتب.</span></p>
+    <div class="walls" role="radiogroup" data-walls data-al="Wallpaper|الخلفية"></div>
+    <a class="btn" data-store><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a>
+  </div></section>
+</div>
+
+<div id="after">
+  <section class="wrap promise">
+    <h2><span class="en">It rearranges your desktop. It leaves the rest of your PC alone.</span><span class="ar">يعيد ترتيب سطح مكتبك، ويترك بقية جهازك كما هو.</span></h2>
+    <dl data-privacy></dl>
+    <a href="../../privacy.html"><span class="en">Read the privacy policy</span><span class="ar">اقرأ سياسة الخصوصية</span></a>
+  </section>
+  <figure class="app"><img src="../shared/img/shot-app.webp" width="1600" height="1000" loading="lazy" data-alt="The Desktop Studio window with a live preview of the desktop|نافذة Desktop Studio مع معاينة حية لسطح المكتب">
+    <figcaption><span class="en">The app itself. Everything can be changed here, or on the desktop with <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd>.</span><span class="ar">هذا هو التطبيق نفسه. غيّر كل شيء من هنا، أو على سطح المكتب بالضغط على <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd>.</span></figcaption></figure>
+  <section class="wrap two">
+    <div><h2><span class="en">What you need</span><span class="ar">متطلبات التشغيل</span></h2><dl data-needs></dl></div>
+    <div><h2><span class="en">Before you install</span><span class="ar">قبل التثبيت</span></h2><div data-faq></div></div>
+  </section>
+  <section class="get">
+    <img src="../../icon.png" width="84" height="84" alt="">
+    <h2><span class="en">Now do it to your own desktop.</span><span class="ar">والآن دور سطح مكتبك.</span></h2>
+    <a class="btn big" data-store><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a>
+    <p><a data-exe href="https://github.com/izagreus/desktop-studio/releases"><span class="en">Direct installer</span><span class="ar">المثبّت المباشر</span></a> <span class="en">version</span><span class="ar">الإصدار</span> <bdi data-rel="version"></bdi>, <bdi data-rel="size"></bdi>. <span class="en">Downloaded <bdi data-rel="downloads"></bdi> times from GitHub.</span><span class="ar">نُزّل <bdi data-rel="downloads"></bdi> مرة من GitHub.</span></p>
+  </section>
+  <footer class="wrap foot"><span>© 2026 <a href="https://nezerostudio.com">Nezero Studio</a></span><a href="../../privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a><a href="https://github.com/izagreus/desktop-studio">GitHub</a></footer>
+</div>
+</main>
+<script type="module" src="b.js"></script>
+</body></html>
