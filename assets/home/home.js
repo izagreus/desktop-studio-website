@@ -21,37 +21,77 @@ drawAdds();
 
 // The motion follows the scroll: each chapter has a short rest, and between two rests everything is drawn at the point
 // the visitor has reached. A frame is only asked for while something still moves.
+const phone = matchMedia("(max-width:639px),(max-aspect-ratio:19/20)"); // the same rule as in home.css and desk.js
 const still = matchMedia("(prefers-reduced-motion: reduce)"), shades = { widgets: $(".shade.side"), notch: $(".shade.low") }, wallShade = $(".shade.wall");
 let now = -1, x = 0, goal = 0, raf = 0, last = 0, L = 1, end = 1;
 const act = () => $('[data-acts] [aria-checked="true"]').dataset.v;
-const measure = () => { L = $("#groups").offsetTop - $("#start").offsetTop; end = tour.offsetHeight; aim(); };
+const measure = () => { if (phone.matches) return; L = $("#groups").offsetTop - $("#start").offsetTop; end = tour.offsetHeight; aim(); };
 function aim() {
+  if (phone.matches) return;
   const s = scrollY / L, k = Math.min(CHAPTERS.length - 1, Math.floor(s)), r = s - k;
   goal = Math.min(CHAPTERS.length - 1, k + Math.min(1, Math.max(0, (r - (k ? 0.24 : 0.04)) / (k ? 0.62 : 0.78)))); if (still.matches) goal = Math.round(goal);
   if (!raf && goal !== x) { last = performance.now(); raf = requestAnimationFrame(frame); }
 }
 function frame(t) {
-  x = still.matches ? goal : goal + (x - goal) * Math.exp(-Math.min(50, t - last) / 70); last = t; if (Math.abs(goal - x) < 0.0008) x = goal;
-  paint(); raf = x === goal ? 0 : requestAnimationFrame(frame);
+  x = still.matches ? goal : goal + (x - goal) * Math.exp(-Math.min(50, Math.max(0, t - last)) / 70); last = t; if (Math.abs(goal - x) < 0.0008) x = goal;
+  at(x); raf = x === goal ? 0 : requestAnimationFrame(frame);
 }
-function paint() {
-  d.go(x);
+const at = (v) => { const i = Math.min(CHAPTERS.length - 2, Math.max(0, Math.floor(v))); paint(i, i + 1, Math.max(0, v - i)); };
+/** Draws the page at the point t of the way from chapter a to chapter b. */
+let here = [0, 1, 0];
+function paint(a, b, t) {
+  here = [a, b, t]; d.go(CHAPTERS[a], CHAPTERS[b], t);
   steps.forEach((s, i) => {
-    const say = s.firstElementChild, far = i - x, o = Math.abs(far) >= 1 ? 0 : 1 - Math.min(1, Math.abs(far) / 0.5); // gone before the middle
-    const v = o * o * (3 - 2 * o); if (say._v !== v) { say._v = v; say.style.opacity = Math.max(floor, v).toFixed(3); say.style.transform = `translate3d(0,${((1 - v) * (far > 0 ? 26 : -26)).toFixed(2)}px,0)`; }
+    const say = s.firstElementChild, o = i === a ? 1 - Math.min(1, t * 2) : i === b ? Math.max(0, t * 2 - 1) : 0; // gone before the middle
+    const v = o * o * (3 - 2 * o); if (say._v !== v) { say._v = v; say.style.opacity = Math.max(floor, v).toFixed(3); say.style.transform = `translate3d(0,${phone.matches ? 0 : ((1 - v) * (i === b ? 26 : -26)).toFixed(2)}px,0)`; }
   });
-  const i = Math.min(CHAPTERS.length - 2, Math.floor(x)), f = x - i, on = (c) => cross(+(CHAPTERS[i] === c), +(CHAPTERS[i + 1] === c), f);
+  const on = (c) => cross(+(CHAPTERS[a] === c), +(CHAPTERS[b] === c), t);
   for (const c in shades) shades[c].style.opacity = on(c).toFixed(3); wallShade.style.opacity = (wall ? on("wall") : 0).toFixed(3);
-  const n = Math.round(x); if (n === now) return; now = n;
+  const n = t < 0.5 ? a : b; if (n === now) return; now = n;
   steps.forEach((s, j) => { s.classList.toggle("now", j === n); s.inert = j !== n; });
   if (CHAPTERS[n] === "notch") d.notch.act(act()); else d.notch.rest("music");
 }
+
+/* ---------- on a phone: an app with a tab bar ---------- */
+// Nothing follows the scroll there. A tab (or a swipe) plays one short motion from where the desktop is to where it goes.
+const tabs = $$(".tabs button"), TABS = tabs.map((b) => b.dataset.tab); let tab = "mess", tween = 0;
+function travel(b) {
+  cancelAnimationFrame(tween); const a = now < 0 ? 0 : now; if (a === b || still.matches) { paint(b, b ? b - 1 : 1, 0); return; }
+  const from = performance.now(), ms = Math.min(a, b) === 0 && Math.max(a, b) === 1 ? 720 : 380;
+  const go = (n) => { const t = Math.min(1, Math.max(0, (n - from) / ms)); paint(a, b, t); if (t < 1) tween = requestAnimationFrame(go); }; tween = requestAnimationFrame(go);
+}
+let sorted = false; // the first tab shows the mess until it is arranged
+function openTab(t, push = true) {
+  if (t === tab && t !== "more") return; const was = tab; tab = t; root.dataset.tab = t;
+  tabs.forEach((b) => { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  if (push) history.pushState({ tab: t }, ""); scrollTo(0, 0);
+  const to = t === "mess" ? +sorted : CHAPTERS.indexOf(t); if (t !== "more") { if (was === "more") { cancelAnimationFrame(tween); paint(to, to ? to - 1 : 1, 0); } else travel(to); }
+}
+tabs.forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
+addEventListener("popstate", (e) => { if (phone.matches) openTab(e.state?.tab ?? "mess", false); });
+let touch = null; const scene = $(".scene");
+scene.addEventListener("touchstart", (e) => { const p = e.touches[0]; touch = e.touches.length > 1 || e.target.closest(".nx,input") ? null : [p.clientX, p.clientY]; }, { passive: true });
+scene.addEventListener("touchend", (e) => {
+  if (!touch || !phone.matches) return; const p = e.changedTouches[0], dx = p.clientX - touch[0], dy = p.clientY - touch[1]; touch = null;
+  if (Math.abs(dx) < 56 || Math.abs(dx) < 2 * Math.abs(dy)) return; const i = TABS.indexOf(tab) + ((dx < 0) !== isAr() ? 1 : -1); if (TABS[i]) openTab(TABS[i]);
+}, { passive: true });
+/** Turned on its side or a window made narrow: the other way of showing the page takes over where it was. */
+function mode() {
+  cancelAnimationFrame(tween); cancelAnimationFrame(raf); raf = 0; now = -1;
+  if (phone.matches) { root.dataset.tab = tab; const to = tab === "mess" || tab === "more" ? +sorted : CHAPTERS.indexOf(tab); paint(to, to ? to - 1 : 1, 0); }
+  else { delete root.dataset.tab; measure(); x = goal; at(x); }
+}
+phone.addEventListener("change", mode);
 let floor = 0.001, wall = ""; // unseen parts are drawn from the start, so nothing has to be made ready in the middle of a motion
-addEventListener("scroll", aim, { passive: true }); new ResizeObserver(measure).observe(tour); measure(); x = goal; paint();
-(self.requestIdleCallback ?? setTimeout)(() => d.warm()); setTimeout(() => { floor = 0; now = -1; steps.forEach((s) => { s.firstElementChild._v = -1; }); paint(); }, 4000);
+addEventListener("scroll", aim, { passive: true }); new ResizeObserver(measure).observe(tour); mode();
+if (phone.matches && location.hash && $("#more").querySelector(CSS.escape ? `#${CSS.escape(location.hash.slice(1))}` : "#none")) { openTab("more", false); $(location.hash).scrollIntoView(); }
+(self.requestIdleCallback ?? setTimeout)(() => d.warm()); setTimeout(() => { floor = 0; now = -1; steps.forEach((s) => { s.firstElementChild._v = -1; }); if (!raf) paint(...here); }, 4000);
 new IntersectionObserver(([e]) => $(".top").classList.toggle("past", e.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe($("#more"));
 const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-$$("[data-go]").forEach((b) => { b.onclick = () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: smooth() }); });
+$$("[data-go]").forEach((b) => { b.onclick = () => { if (phone.matches) { sorted = b.dataset.go === "groups"; travel(+sorted); } else document.getElementById(b.dataset.go).scrollIntoView({ behavior: smooth() }); }; });
+$("[data-share]").onclick = async () => {
+  const url = "https://desktop.nezerostudio.com/"; try { if (navigator.share) await navigator.share({ title: "Desktop Studio", url }); else { await navigator.clipboard.writeText(url); const s = $("[data-share]"), old = s.innerHTML; s.textContent = T("Link copied", "تم نسخ الرابط"); setTimeout(() => { s.innerHTML = old; }, 2000); } } catch {}
+};
 
 const clocks = $("[data-clock]"); clocks.innerHTML = CLOCKS.map(radio).join(""); radios(clocks, (v) => d.look("clock", { face: v }));
 radios($("[data-cal]"), (v) => d.look("calendar", { hijri: v === "h" }));
@@ -60,7 +100,7 @@ const WALLS = [["", "Your own picture", "صورة من اختيارك"], ["auror
 const walls = $("[data-walls]"), wallName = $("[data-wall-name]");
 walls.innerHTML = WALLS.map(([id, en, ar], i) => `<button type="button" role="radio" aria-checked="${!i}" data-v="${id}" data-al="${en}|${ar}" style="background-image:url(${IMG}walls/${id || "dawn"}-t.webp)"></button>`).join("");
 const nameWall = () => { const w = WALLS.find((x) => x[0] === wall); wallName.textContent = T(w[1], w[2]); };
-radios(walls, (v) => { wall = v; d.wall(v); paint(); nameWall(); });
+radios(walls, (v) => { wall = v; d.wall(v); paint(...here); nameWall(); });
 
 /* ---------- what is new: the block written by the release script ---------- */
 let rel = null; try { rel = JSON.parse($("#release").textContent); } catch {}

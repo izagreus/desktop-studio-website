@@ -45,7 +45,7 @@ const TRAY = {
 export function desk(host, { onChange = () => {} } = {}) {
   host.classList.add("ds");
   const cam = el("div", "ds-cam"), say = el("p", "sr"); say.setAttribute("aria-live", "polite"); host.append(cam, say);
-  const st = { on: false, focus: "mess", x: 0, items: copy(), loose: null, sel: null, wall: null, look: { clock: { face: "digital" }, calendar: { hijri: false } } };
+  const st = { on: false, focus: "mess", from: "mess", to: "groups", t: 0, items: copy(), loose: null, sel: null, wall: null, look: { clock: { face: "digital" }, calendar: { hijri: false } } };
   let L = null, icons = new Map(), boxes = new Map(), wids = [], isle = null, frames = {}, wait = 0, floor = 0.001;
   const slides = new Map(); // what is still gliding to its place: node -> [dx, dy]
   const ids = () => L.cols.flatMap((c) => c[1]);
@@ -120,25 +120,27 @@ export function desk(host, { onChange = () => {} } = {}) {
     if (glide) for (const [n, s] of spots) { const o = old.get(n); if (o && (o.b[0] !== s.b[0] || o.b[1] !== s.b[1])) { const k = slides.get(n) ?? [0, 0]; slides.set(n, [k[0] + o.b[0] - s.b[0], k[1] + o.b[1] - s.b[1]]); } }
     draw(); if (slides.size) run();
   }
-  /** Draws the desktop at st.x: 0 is the mess, 1 the groups, 2 the widgets, and every point in between. */
+  /** Draws the desktop on its way from one chapter to another (st.t of the way). */
   function draw() {
-    const i = Math.min(CHAPTERS.length - 2, Math.floor(st.x)), t = st.x - i, A = POSE[CHAPTERS[i]], B = POSE[CHAPTERS[i + 1]], first = i === 0;
+    let { from, to, t } = st; if (to === "mess") [from, to, t] = [to, from, 1 - t]; // the way back is the same way
+    const A = POSE[from], B = POSE[to], first = from === "mess" && B.set === 1, start = from === "mess";
     const rest = t === 0 || t === 1, px = L.s * devicePixelRatio;
-    const set = first ? ease((t - 0.3) / 0.6) : cross(A.set, B.set, t), wid = cross(A.wid, B.wid, t), side = isAr() ? -1 : 1, away = first ? 0 : (1 - set) * -28 * side;
+    const set = first ? ease((t - 0.3) / 0.6) : cross(A.set, B.set, t), loose = start && !first ? cross(1, 0, t) : 0, wid = cross(A.wid, B.wid, t), side = isAr() ? -1 : 1, away = start ? 0 : (1 - set) * -28 * side;
     for (const [n, s] of spots) {
       if (n === d?.n && d.moved) continue;
-      const k = slides.get(n); let x = s.b[0], y = s.b[1], o = s.icon && first ? 1 : set;
+      const k = slides.get(n); let x = s.b[0], y = s.b[1], o = s.icon && start ? (first ? 1 : loose) : set;
       if (s.icon && first) { const u = ease((t - s.late) / 0.66); x = s.a[0] + (x - s.a[0]) * u; y = s.a[1] + (y - s.a[1]) * u; }
+      else if (s.icon && start) { x = s.a[0]; y = s.a[1]; }
       else if (s.wid) { o = wid; x += (1 - wid) * 28 * side; } else x += away;
       if (k) { x += k[0]; y += k[1]; } else if (rest) { x = Math.round(x * px) / px; y = Math.round(y * px) / px; } // whole screen pixels: sharp text
       n.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; o = Math.max(floor, o).toFixed(3); if (n._o !== o) { n._o = o; n.style.opacity = o; }
     }
-    const up = first ? ease((t - 0.45) / 0.5) : 1; if (nook) { nook.style.transform = `translate3d(0,${(-52 * (1 - up)).toFixed(2)}px,0)`; nook.style.opacity = Math.max(floor, up).toFixed(3); }
+    const up = start ? ease((t - 0.45) / 0.5) : 1; if (nook) { nook.style.transform = `translate3d(0,${(-52 * (1 - up)).toFixed(2)}px,0)`; nook.style.opacity = Math.max(floor, up).toFixed(3); }
   }
   let crisp = 0, nook = null, raf = 0, last = 0;
   function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
   function step(now) {
-    const k = Math.exp(-Math.min(50, now - last) / 85); last = now;
+    const k = Math.exp(-Math.min(50, Math.max(0, now - last)) / 85); last = now;
     for (const [n, s] of slides) { s[0] *= k; s[1] *= k; if (Math.abs(s[0]) + Math.abs(s[1]) < 0.3) slides.delete(n); }
     draw(); raf = slides.size ? requestAnimationFrame(step) : 0;
   }
@@ -200,9 +202,9 @@ export function desk(host, { onChange = () => {} } = {}) {
 
   return {
     get notch() { return isle; }, get narrow() { return L.narrow; }, has: (g) => boxes.has(g),
-    /** How far the visitor has come, in chapters: 1.5 is half way from the groups to the widgets. */
-    go(x) {
-      st.x = Math.min(CHAPTERS.length - 1, Math.max(0, x)); const f = CHAPTERS[Math.round(st.x)];
+    /** Draws the point t (0 to 1) of the way from one chapter to another. */
+    go(from, to, t) {
+      Object.assign(st, { from, to, t }); const f = t < 0.5 ? from : to;
       if (f !== st.focus) {
         st.focus = f; host.dataset.focus = f; st.on = f !== "mess"; host.classList.toggle("on", st.on); quiet(); select(null);
         if (st.loose) { clearTimeout(wait); icons.get(st.loose)?.classList.remove("new"); st.loose = null; place(); return; }
