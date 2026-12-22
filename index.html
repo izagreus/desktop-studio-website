@@ -1,346 +1,134 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Desktop Studio — سطح مكتبك، مرتّبٌ أخيرًا</title>
-<meta name="description" content="تطبيق مجاني لنظام Windows يجمع أيقونات سطح المكتب في مجموعات، ويضيف الأدوات والنتوء والخلفيات الحية، دون أن ينقل أي ملف من مكانه.">
-<meta name="theme-color" content="#0b0c0f">
+<title>Desktop Studio: organize your Windows desktop icons, free</title>
+<meta name="description" content="Group your Windows desktop icons, keep new ones sorted, and add widgets and a Notch. Your files stay where they are. Free on Microsoft Store.">
+<meta name="theme-color" content="#0c1621">
 <link rel="canonical" href="https://desktop.nezerostudio.com/">
+<link rel="alternate" hreflang="en" href="https://desktop.nezerostudio.com/">
+<link rel="alternate" hreflang="ar" href="https://desktop.nezerostudio.com/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://desktop.nezerostudio.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://desktop.nezerostudio.com/">
 <meta property="og:site_name" content="Desktop Studio">
-<meta property="og:title" content="Desktop Studio — Your desktop, finally in order">
-<meta property="og:description" content="Sort your Windows desktop icons into groups, add widgets, a notch and live wallpapers. Every file stays where it is. Free.">
-<meta property="og:image" content="https://desktop.nezerostudio.com/1-desktop-v028.jpg">
+<meta property="og:title" content="Desktop Studio: your Windows desktop, sorted">
+<meta property="og:description" content="Smart Groups for your icons, widgets, and a Notch at the top of the screen. Your files stay where they are. Free.">
+<meta property="og:image" content="https://desktop.nezerostudio.com/assets/home/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Windows desktop with its icons sorted into glass groups">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="modulepreload" href="assets/kit.js">
-<link rel="modulepreload" href="assets/scenes.js">
-<link rel="modulepreload" href="assets/hero.js">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desktop Studio","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Nezero Studio","url":"https://nezerostudio.com"},"url":"https://desktop.nezerostudio.com/","license":"https://opensource.org/licenses/MIT"}</script>
-<script>try{var l=localStorage.getItem("lang")||(navigator.language.startsWith("ar")?"ar":"en");document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"}catch(e){}
-</script>
+<script>(function(){var r=document.documentElement,l;r.classList.add("js");try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||(navigator.language||"").slice(0,2)}catch(e){}l=l==="ar"?"ar":"en";r.lang=l;r.dir=l==="ar"?"rtl":"ltr"})()</script>
+<link rel="preload" href="assets/home/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/home/home.css">
+<link rel="modulepreload" href="assets/home/home.js"><link rel="modulepreload" href="assets/home/kit.js"><link rel="modulepreload" href="assets/home/desk.js"><link rel="modulepreload" href="assets/home/notch.js"><link rel="modulepreload" href="assets/home/widgets.js">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desktop Studio","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","description":"Groups the icons on a Windows desktop, keeps new ones sorted, and adds widgets and a Notch.","inLanguage":["en","ar","zh","fr","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Nezero Studio","url":"https://nezerostudio.com"},"url":"https://desktop.nezerostudio.com/","downloadUrl":"https://apps.microsoft.com/detail/9P6R2FS53653","image":"https://desktop.nezerostudio.com/assets/home/og.jpg"}</script>
 </head>
 <body>
-<a class="skip" href="#main"><span class="ar">انتقل إلى المحتوى</span><span class="en">Skip to content</span></a>
-
-<header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="#main" aria-label="Desktop Studio"><img src="icon.png" width="28" height="28" alt=""><b>Desktop Studio</b></a>
-    <nav class="links" aria-label="Sections">
-      <a href="#groups"><span class="ar">المجموعات</span><span class="en">Groups</span></a>
-      <a href="#notch"><span class="ar">النتوء</span><span class="en">Notch</span></a>
-      <a href="#widgets"><span class="ar">الأدوات</span><span class="en">Widgets</span></a>
-      <a href="#walls"><span class="ar">الخلفيات</span><span class="en">Wallpapers</span></a>
-      <a href="#faq"><span class="ar">الأسئلة</span><span class="en">FAQ</span></a>
-    </nav>
-    <button class="lang" id="lang" type="button" lang="en">English</button>
-    <a class="btn btn-sm btn-main" data-get="store" href="https://apps.microsoft.com/detail/9P6R2FS53653"><span class="ar">Microsoft Store</span><span class="en">Microsoft Store</span></a>
-  </div>
+<a class="skip" href="#more"><span class="en">Skip the demo</span><span class="ar">تخطَّ العرض</span></a>
+<header class="top">
+  <a class="brand" href="#start"><img src="icon.png" width="28" height="28" alt="Desktop Studio"><span>Desktop Studio</span></a>
+  <div><button type="button" class="needs-js" data-lang lang="ar">العربية</button><a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener">Microsoft Store</a></div>
 </header>
+<main>
+<div class="tour" data-at="mess">
+  <div class="scene"><div id="desk"></div><div class="shade"></div></div>
 
-<main id="main">
-  <!-- 1. The transformation -->
-  <section class="hero" aria-labelledby="hero-t">
-    <div class="wrap hero-copy">
-      <p class="eyebrow"><span class="ar">لنظامَي Windows 10 و 11 · مجاني</span><span class="en">For Windows 10 and 11 · Free</span></p>
-      <h1 id="hero-t"><span class="ar">سطح مكتبك،<br>مرتّبٌ أخيرًا.</span><span class="en">Your desktop,<br>finally in order.</span></h1>
-      <p class="lead"><span class="ar">نظّم أيقوناتك، وخصّص مساحة عملك، وأضفِ الحياة إلى سطح مكتبك.</span><span class="en">Organize your icons, customize your workspace, and bring your desktop to life.</span></p>
-      <div class="cta">
-        <a class="btn btn-main" data-get="store" href="https://apps.microsoft.com/detail/9P6R2FS53653">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3z"/><path fill="currentColor" d="M12.5 3H21v8.5h-8.5z"/><path fill="currentColor" d="M3 12.5h8.5V21H3z"/><path fill="currentColor" d="M12.5 12.5H21V21h-8.5z"/></svg>
-          <span class="ar">تنزيل من Microsoft Store</span><span class="en">Get it from Microsoft Store</span>
-        </a>
-        <button class="btn btn-quiet" type="button" data-show>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>
-          <span class="ar">شاهده يعمل</span><span class="en">See it in action</span>
-        </button>
-      </div>
-      <p class="meta"><span class="ar">يتولى Microsoft Store تثبيت التطبيق وتحديثه.</span><span class="en">Microsoft Store handles installation and updates.</span></p>
-    </div>
+  <section class="step hero now" id="start" data-f="mess"><div class="say">
+    <h1><span class="en">Your Windows desktop, sorted.</span><span class="ar">سطح مكتبك، كما ينبغي أن يكون.</span></h1>
+    <p><span class="en">Desktop Studio groups your icons, keeps new ones in order, and puts everyday tools within reach. Only the icons move. Your files stay where they are.</span><span class="ar">يجمع Desktop Studio أيقوناتك في مجموعات، ويحافظ على ترتيب الجديد منها، ويضع أدواتك اليومية في متناولك. الأيقونات وحدها تتحرك، أما ملفاتك فتبقى في أماكنها.</span></p>
+    <div class="row"><a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener"><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a><button class="btn quiet needs-js" type="button" data-go="groups"><span class="en">Arrange this desktop</span><span class="ar">رتّب سطح المكتب هذا</span></button></div>
+    <small><span class="en">Free for Windows 10 and 11</span><span class="ar">مجاني لنظامَي Windows 10 وWindows 11</span></small>
+  </div></section>
 
-    <div class="wrap-wide stage-wrap">
-      <div class="desk hero-desk" id="hero-desk" role="img" aria-label="An interactive demo: scattered desktop icons move into groups, widgets line up on the right and the notch appears at the top.">
-        <div class="desk-wall" data-scene="aurora"></div>
-        <div class="desk-layer"></div>
-        <div class="taskbar" aria-hidden="true" dir="ltr">
-          <svg viewBox="0 0 24 24"><defs><linearGradient id="winBlue" x2="1" y2="1"><stop stop-color="#52cfff"/><stop offset="1" stop-color="#1265ef"/></linearGradient></defs><path fill="url(#winBlue)" d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="14" cy="10" r="8"/><path d="M8.3 15.7 2 22"/></svg>
-          <img src="assets/icons/explorer.png" alt="" draggable="false">
-          <img src="assets/icons/maps.png" alt="" draggable="false">
-          <img src="assets/icons/web.png" alt="" draggable="false">
-          <img src="assets/icons/store.png" alt="" draggable="false">
-          <img src="assets/icons/chat.png" alt="" draggable="false">
-          <div class="win-tray">
-            <svg viewBox="0 0 70 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12 5-5 5 5M23 7q8-8 16 0M26 10q5-5 10 0M29 13q2-2 4 0M31 16h.1M47 7h4l5-4v14l-5-4h-4zM59 7q3 3 0 6M62 4q6 6 0 12"/></svg>
-            <div><span data-t></span><br><span data-tray-date></span></div>
-          </div>
-        </div>
-        <button class="arrange-cta" type="button" data-arrange>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v5h-8zm0 7h8v11h-8zm2 2v7h4v-7zM3 13h8v8H3zm2 2v4h4v-4z"/></svg>
-          <span class="ar">ترتيب سطح المكتب</span><span class="en">Arrange Desktop</span>
-        </button>
-      </div>
-      <div class="stage-bar">
-        <div class="seg" role="radiogroup" aria-label="Before or after" data-ba>
-          <button type="button" role="radio" aria-checked="true" data-v="before"><span class="ar">قبل</span><span class="en">Before</span></button>
-          <button type="button" role="radio" aria-checked="false" data-v="after"><span class="ar">بعد</span><span class="en">After</span></button>
-        </div>
-        <button class="chip" type="button" data-replay>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5a7 7 0 1 1-6.7 9 1 1 0 1 1 1.9-.6A5 5 0 1 0 8.4 8H10a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1V5a1 1 0 1 1 2 0v1.3A7 7 0 0 1 12 5z"/></svg>
-          <span class="ar">إعادة</span><span class="en">Replay</span>
-        </button>
-        <p class="note"><span class="ar">عرضٌ تفاعلي مرسوم بأيقونات تجريبية. الأيقونات تتحرك، والملفات تبقى في أماكنها.</span><span class="en">An interactive demo with sample icons. Icons move; files stay where they are.</span></p>
-        <a class="real-shot" href="assets/desktop.png" target="_blank" rel="noopener"><span class="en">View a Windows screenshot ↗</span><span class="ar">شاهد لقطة من ويندوز ↗</span></a>
-      </div>
+  <section class="step end" id="groups" data-f="groups"><div class="say">
+    <h2><span class="en">New icons sort themselves</span><span class="ar">الأيقونات الجديدة ترتّب نفسها</span></h2>
+    <p><span class="en">Smart Groups collect the kinds of icons you choose. Install a game and its shortcut joins Games. Move an icon yourself and it stays there.</span><span class="ar">تستقبل المجموعات الذكية أنواع الأيقونات التي تختارها. ثبّت لعبة فينضم اختصارها إلى مجموعة الألعاب. وانقل أيقونة بنفسك فتبقى حيث وضعتها.</span></p>
+    <div class="adds needs-js"></div>
+    <small><span class="en">Drag any icon to another group, or tap it and then tap the group.</span><span class="ar">اسحب أي أيقونة إلى مجموعة أخرى، أو المسها ثم المس المجموعة.</span></small>
+    <button class="text needs-js" type="button" data-go="start"><span class="en">Back to the mess</span><span class="ar">العودة إلى الفوضى</span></button>
+  </div></section>
+
+  <section class="step start" id="widgets" data-f="widgets"><div class="say">
+    <h2><span class="en">One look at the desktop is enough</span><span class="ar">نظرة واحدة إلى سطح المكتب تكفي</span></h2>
+    <p><span class="en">See the time, your calendar, the weather and how hard your PC is working. Set the volume of each app. Open recent downloads. Widgets share the grid with your icons, so they never cover them.</span><span class="ar">اطّلع على الوقت والتقويم والطقس وأداء جهازك، واضبط صوت كل تطبيق على حدة، وافتح أحدث التنزيلات. تتقاسم الأدوات الشبكة مع أيقوناتك فلا تغطيها.</span></p>
+    <div class="opt needs-js"><h3><span class="en">Clock style</span><span class="ar">شكل الساعة</span></h3><div class="pick" role="radiogroup" data-clock data-al="Clock style|شكل الساعة"></div></div>
+    <div class="opt needs-js"><h3><span class="en">Calendar</span><span class="ar">التقويم</span></h3><div class="pick" role="radiogroup" data-cal data-al="Calendar|التقويم"><button type="button" role="radio" aria-checked="true" data-v="g"><span class="en">Gregorian</span><span class="ar">ميلادي</span></button><button type="button" role="radio" aria-checked="false" data-v="h"><span class="en">Hijri</span><span class="ar">هجري</span></button></div></div>
+    <small><span class="en">Weather and PC readings here are examples.</span><span class="ar">بيانات الطقس والجهاز هنا أمثلة للتوضيح.</span></small>
+  </div></section>
+
+  <section class="step low" id="notch" data-f="notch"><div class="say">
+    <h2><span class="en">Notch: controls where you glance first</span><span class="ar">Notch: التحكم في أعلى الشاشة</span></h2>
+    <p><span class="en">Change the song or the volume, start a timer, or set files aside for later. You also see when an app is using your microphone. Prefer it floating? Switch to Island.</span><span class="ar">بدّل الأغنية أو اضبط الصوت، أو شغّل مؤقتًا، أو ضع ملفات جانبًا لوقت لاحق. ويظهر لك أيضًا متى يستخدم تطبيقٌ الميكروفون. وإن فضّلته عائمًا فاختر Island.</span></p>
+    <div class="pick needs-js" role="radiogroup" data-mode data-al="Shape|الشكل"><button type="button" role="radio" aria-checked="true" data-v="notch">Notch</button><button type="button" role="radio" aria-checked="false" data-v="island">Island</button></div>
+    <div class="pick needs-js" role="radiogroup" data-acts data-al="Try it|جرّبه"></div>
+  </div></section>
+
+  <section class="step end" id="look" data-f="wall"><div class="say">
+    <h2><span class="en">At home on any wallpaper</span><span class="ar">ينسجم مع أي خلفية</span></h2>
+    <p><span class="en">Use your own picture or video, a built-in scene, or Wallpaper Engine. The glass takes its tone from what is behind it.</span><span class="ar">استخدم صورة أو فيديو من اختيارك، أو أحد المشاهد المدمجة، أو Wallpaper Engine. ويأخذ الزجاج درجته اللونية مما خلفه.</span></p>
+    <div class="walls needs-js" role="radiogroup" data-walls data-al="Wallpaper|الخلفية"></div>
+    <small class="needs-js" data-wall-name></small>
+    <a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener"><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a>
+  </div></section>
+</div>
+
+<div id="more">
+  <section class="wrap begin">
+    <div><h2><span class="en">Ready in three steps</span><span class="ar">جاهز في ثلاث خطوات</span></h2>
+      <ol>
+        <li><h3><span class="en">Install it</span><span class="ar">ثبّته</span></h3><p><span class="en">Microsoft Store installs the app and keeps it updated.</span><span class="ar">يتولى Microsoft Store تثبيت التطبيق وتحديثه.</span></p></li>
+        <li><h3><span class="en">Allow it once</span><span class="ar">اسمح له مرة واحدة</span></h3><p><span class="en">It asks before it moves the first icon, and saves your current layout.</span><span class="ar">يستأذنك قبل تحريك أول أيقونة، ويحفظ ترتيبك الحالي.</span></p></li>
+        <li><h3><span class="en">Make it yours</span><span class="ar">خصّصه</span></h3><p><span class="en">Change groups, widgets and looks in the app, or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd> to edit on the desktop itself.</span><span class="ar">عدّل المجموعات والأدوات والمظهر من التطبيق، أو اضغط <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>E</kbd> للتعديل على سطح المكتب نفسه.</span></p></li>
+      </ol></div>
+    <figure><img src="assets/home/app.webp" srcset="assets/home/app-m.webp 900w, assets/home/app.webp 1600w" sizes="(max-width: 900px) 92vw, 700px" width="1600" height="1000" loading="lazy" decoding="async" alt="The Desktop Studio window with a live preview of the desktop" data-alt="The Desktop Studio window with a live preview of the desktop|نافذة Desktop Studio مع معاينة حية لسطح المكتب">
+      <figcaption><span class="en">The app, with sample icons.</span><span class="ar">التطبيق مع أيقونات للتوضيح.</span></figcaption></figure>
+  </section>
+
+  <section class="trust" id="privacy"><div class="wrap">
+    <div><h2><span class="en">Your PC stays yours</span><span class="ar">جهازك يبقى ملكك</span></h2><p><span class="en">No account, no ads, no tracking.</span><span class="ar">بلا حساب، ولا إعلانات، ولا تتبّع.</span> <a href="privacy.html"><span class="en">Privacy policy</span><span class="ar">سياسة الخصوصية</span></a></p></div>
+    <dl>
+      <div><dt><span class="en">Files stay put</span><span class="ar">الملفات في أماكنها</span></dt><dd><span class="en">The app changes where icons sit. On its own it never renames, moves or deletes a file.</span><span class="ar">يغيّر التطبيق مواضع الأيقونات فقط، ولا يعيد تسمية أي ملف ولا ينقله ولا يحذفه من تلقاء نفسه.</span></dd></div>
+      <div><dt><span class="en">Easy to undo</span><span class="ar">التراجع سهل</span></dt><dd><span class="en">It saves a restore point before each arrangement. One button brings your original desktop back.</span><span class="ar">يحفظ نقطة استعادة قبل كل ترتيب، وزرّ واحد يعيد سطح مكتبك الأصلي.</span></dd></div>
+      <div><dt><span class="en">Kept on your PC</span><span class="ar">البيانات على جهازك</span></dt><dd><span class="en">Your groups, settings and icon names are never sent anywhere.</span><span class="ar">لا تُرسل مجموعاتك ولا إعداداتك ولا أسماء أيقوناتك إلى أي جهة.</span></dd></div>
+      <div><dt><span class="en">When it goes online</span><span class="ar">متى يتصل بالإنترنت</span></dt><dd><span class="en">To show the weather, it finds your city from your internet address (GeoJS) and gets the forecast from Open-Meteo.</span><span class="ar">لعرض الطقس، يحدّد مدينتك من عنوان الإنترنت عبر GeoJS، ويجلب التوقعات من Open-Meteo.</span></dd></div>
+    </dl></div></section>
+
+  <section class="wrap know" id="requirements">
+    <div><h2><span class="en">What you need</span><span class="ar">متطلبات التشغيل</span></h2><dl class="needs">
+      <div><dt>Windows</dt><dd><span class="en">Windows 11, or Windows 10 version 1809 or later</span><span class="ar">Windows 11، أو Windows 10 بالإصدار 1809 أو أحدث</span></dd></div>
+      <div><dt><span class="en">Processor</span><span class="ar">المعالج</span></dt><dd><span class="en">64-bit (x64)</span><span class="ar">‎64-bit (x64)</span></dd></div>
+      <div><dt><span class="en">Desktop setting</span><span class="ar">إعداد سطح المكتب</span></dt><dd><span class="en">“Auto arrange icons” turned off</span><span class="ar">إيقاف خيار «ترتيب الأيقونات تلقائيًا»</span></dd></div>
+      <div><dt><span class="en">Languages</span><span class="ar">اللغات</span></dt><dd><span class="en">English, Arabic, Chinese, French and Spanish</span><span class="ar">العربية والإنجليزية والصينية والفرنسية والإسبانية</span></dd></div>
+    </dl></div>
+    <div class="faq"><h2><span class="en">Good to know</span><span class="ar">أسئلة شائعة</span></h2>
+      <details><summary><span class="en">Is it really free?</span><span class="ar">هل التطبيق مجاني فعلًا؟</span></summary><p><span class="en">Yes. There is no paid version, no account and no ads.</span><span class="ar">نعم. لا توجد نسخة مدفوعة، ولا حساب، ولا إعلانات.</span></p></details>
+      <details><summary><span class="en">Can I get my old desktop back?</span><span class="ar">هل يمكنني استعادة سطح مكتبي السابق؟</span></summary><p><span class="en">Yes. In Settings, choose “Restore my original desktop” and the icons return to where they were. Do this before you uninstall, too.</span><span class="ar">نعم. اختر من الإعدادات «استرجع سطح مكتبي الأصلي» لتعود الأيقونات إلى أماكنها. وافعل ذلك أيضًا قبل إزالة التطبيق.</span></p></details>
+      <details><summary><span class="en">Can I use only the parts I want?</span><span class="ar">هل يمكنني استخدام ما أريده فقط؟</span></summary><p><span class="en">Yes. Sorting, group panels, widgets, the Notch and wallpapers each have their own switch.</span><span class="ar">نعم. لكلٍّ من الترتيب ولوحات المجموعات والأدوات وNotch والخلفيات مفتاح مستقل.</span></p></details>
+      <details><summary><span class="en">Does it work with more than one screen?</span><span class="ar">هل يعمل مع أكثر من شاشة؟</span></summary><p><span class="en">Yes. Groups and widgets can sit on any screen, and you can drag them from one to another.</span><span class="ar">نعم. يمكن وضع المجموعات والأدوات على أي شاشة، وسحبها من شاشة إلى أخرى.</span></p></details>
+      <details><summary><span class="en">Does it work with Wallpaper Engine?</span><span class="ar">هل يعمل مع Wallpaper Engine؟</span></summary><p><span class="en">Yes. Groups and widgets appear over your Wallpaper Engine wallpaper. Over a moving wallpaper the glass is tinted, not blurred.</span><span class="ar">نعم. تظهر المجموعات والأدوات فوق خلفية Wallpaper Engine. وفوق الخلفيات المتحركة يكون الزجاج ملوّنًا من دون تمويه.</span></p></details>
+      <details><summary><span class="en">Is any of it experimental?</span><span class="ar">هل من مزايا تجريبية؟</span></summary><p><span class="en">The live panels behind your icons are. If your version of Windows does not support them, groups are drawn into the wallpaper instead. You can report a problem on <a href="https://github.com/izagreus/desktop-studio/issues">GitHub</a>.</span><span class="ar">اللوحات الحية خلف الأيقونات تجريبية. وإن لم يدعمها إصدار Windows لديك، تُرسم المجموعات على الخلفية نفسها. ويمكنك الإبلاغ عن أي مشكلة على <a href="https://github.com/izagreus/desktop-studio/issues">GitHub</a>.</span></p></details>
     </div>
   </section>
 
-  <!-- 2. Groups -->
-  <section class="sec groups" id="groups" aria-labelledby="groups-t">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker"><span class="ar">المجموعات</span><span class="en">Groups</span></p>
-          <h2 id="groups-t"><span class="ar">كل شيء في مكانه،<br>وأنت من يقرّر المكان.</span><span class="en">Everything in its place.<br>You decide the place.</span></h2>
-        </div>
-        <p class="sub"><span class="ar">يفرز التطبيق أيقوناتك في مجموعات تلقائيًا، ثم يمكنك سحب أي أيقونة إلى أي مجموعة. جرّب ذلك هنا.</span><span class="en">Desktop Studio sorts your icons into groups for you. Drag any icon to another group. Try it here.</span></p>
-      </div>
-    </div>
-    <div class="wrap groups-grid">
-      <div class="desk groups-desk" id="groups-desk">
-        <div class="desk-wall" data-scene="dunes"></div>
-        <div class="desk-layer"></div>
-        <p class="drag-hint" aria-hidden="true"><span class="ar">اسحب أيقونة إلى مجموعة أخرى</span><span class="en">Drag an icon to another group</span></p>
-      </div>
-      <aside class="rail" aria-label="Group look">
-        <div class="rail-block">
-          <h3><span class="ar">المظهر</span><span class="en">Look</span></h3>
-          <div class="looks" data-looks></div>
-        </div>
-        <div class="rail-block">
-          <label class="range"><span><span class="ar">العتامة</span><span class="en">Opacity</span></span><output data-out="op"></output><input type="range" min="0" max="100" data-set="op"></label>
-          <label class="range"><span><span class="ar">التمويه</span><span class="en">Blur</span></span><output data-out="blur"></output><input type="range" min="0" max="40" data-set="blur"></label>
-          <label class="range"><span><span class="ar">استدارة الزوايا</span><span class="en">Corners</span></span><output data-out="round"></output><input type="range" min="0" max="30" data-set="round"></label>
-        </div>
-        <div class="rail-block">
-          <h3><span class="ar">لون المجموعة</span><span class="en">Group color</span> <small data-sel-name></small></h3>
-          <div class="swatches" data-swatches></div>
-        </div>
-      </aside>
-    </div>
-  </section>
+  <section class="get"><div class="wrap">
+    <img src="icon.png" width="64" height="64" alt="">
+    <h2><span class="en">Give your icons a home</span><span class="ar">امنح أيقوناتك مكانًا</span></h2>
+    <a class="btn" href="https://apps.microsoft.com/detail/9P6R2FS53653" target="_blank" rel="noopener"><span class="en">Get it from Microsoft Store</span><span class="ar">تنزيل من Microsoft Store</span></a>
+    <p><span class="en">Free for Windows 10 and 11</span><span class="ar">مجاني لنظامَي Windows 10 وWindows 11</span></p>
+  </div></section>
 
-  <!-- 3. Notch and island -->
-  <section class="sec notch-sec" id="notch" aria-labelledby="notch-t">
-    <div class="wrap center-head">
-      <p class="kicker"><span class="ar">النتوء والجزيرة</span><span class="en">Notch and Island</span></p>
-      <h2 id="notch-t"><span class="ar">الأعلى من شاشتك، <br>صار مفيدًا.</span><span class="en">The top of your screen, <br>put to work.</span></h2>
-      <p class="sub"><span class="ar">الوقت والطقس والأغنية التي تسمعها، وتنبيهٌ حين يستخدم تطبيقٌ الميكروفون. مرّر المؤشر عليه أو اضغطه.</span><span class="en">Time, weather, the song you’re playing, and a signal when an app uses your microphone. Hover it, or tap it.</span></p>
-    </div>
-    <div class="notch-stage" id="notch-stage">
-      <div class="notch-wall" data-scene="calm"></div>
-      <div class="notch-host" data-host></div>
-    </div>
-    <div class="wrap notch-ctl">
-      <div class="seg" role="radiogroup" aria-label="Shape" data-shape>
-        <button type="button" role="radio" aria-checked="true" data-v="notch"><span class="ar">نتوء</span><span class="en">Notch</span></button>
-        <button type="button" role="radio" aria-checked="false" data-v="island"><span class="ar">جزيرة</span><span class="en">Island</span></button>
-      </div>
-      <div class="acts" role="radiogroup" aria-label="Live activity" data-acts></div>
-    </div>
-  </section>
+  <section class="wrap news" id="new" hidden><div><h2><span class="en">Recently improved</span><span class="ar">أحدث التحسينات</span></h2><small class="note" data-news-date></small></div><ul data-news></ul></section>
 
-  <!-- 4. Widgets -->
-  <section class="sec widgets" id="widgets" aria-labelledby="widgets-t">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker"><span class="ar">الأدوات</span><span class="en">Widgets</span></p>
-          <h2 id="widgets-t"><span class="ar">ما تحتاج إليه،<br>على سطح المكتب مباشرةً.</span><span class="en">What you need,<br>right on the desktop.</span></h2>
-        </div>
-        <p class="sub"><span class="ar">سبع أدوات تأخذ خلايا الشبكة نفسها التي تأخذها الأيقونات، فلا يختفي شيء تحتها. اختر أداة وغيّر شكلها.</span><span class="en">Seven widgets that sit on the same grid as your icons, so nothing hides beneath them. Pick one and change it.</span></p>
-      </div>
-    </div>
-    <div class="wrap-wide">
-      <div class="wscene" id="wscene">
-        <div class="desk-wall" data-scene="silk"></div>
-        <div class="wgrid" data-wgrid></div>
-      </div>
-      <div class="inspector" data-insp aria-live="polite">
-        <span class="insp-name" data-insp-name></span>
-        <div class="insp-row" data-insp-faces hidden>
-          <span class="lbl"><span class="ar">الواجهة</span><span class="en">Face</span></span>
-          <div class="seg seg-sm" role="radiogroup" aria-label="Clock face" data-faces></div>
-        </div>
-        <div class="insp-row">
-          <span class="lbl"><span class="ar">الحجم</span><span class="en">Size</span></span>
-          <div class="seg seg-sm" role="radiogroup" aria-label="Size" data-sizes></div>
-        </div>
-        <div class="insp-row">
-          <span class="lbl"><span class="ar">اللون</span><span class="en">Color</span></span>
-          <div class="swatches sm" data-wcolors></div>
-        </div>
-        <label class="insp-row range-inline"><span class="lbl"><span class="ar">الشفافية</span><span class="en">Transparency</span></span><input type="range" min="0" max="90" value="15" data-wclear></label>
-      </div>
-      <p class="note center"><span class="ar">قراءات الجهاز والطقس هنا أمثلة. في التطبيق تُقرأ من جهازك ومن Open‑Meteo.</span><span class="en">PC readings and weather here are samples. In the app they come from your PC and from Open-Meteo.</span></p>
-    </div>
-  </section>
-
-  <!-- 5. Wallpapers -->
-  <section class="sec walls" id="walls" aria-labelledby="walls-t">
-    <div class="walls-stage" id="walls-stage">
-      <canvas class="walls-canvas" aria-hidden="true"></canvas>
-      <div class="walls-fade" aria-hidden="true"></div>
-      <div class="walls-mini" data-mini aria-hidden="true"></div>
-      <div class="wrap walls-copy">
-        <p class="kicker"><span class="ar">الخلفيات</span><span class="en">Wallpapers</span></p>
-        <h2 id="walls-t"><span class="ar">خلفية جديدة،<br>والألوان تتبعها.</span><span class="en">A new wallpaper,<br>and the colors follow.</span></h2>
-        <p class="sub"><span class="ar">عشرة مشاهد مدمجة تُرسم بدقة شاشتك، أو صورك وفيديوهاتك، أو Wallpaper Engine. وتتوقف الحركة حين تُفتح التطبيقات.</span><span class="en">Ten built-in scenes drawn at your screen’s resolution, your own pictures and videos, or Wallpaper Engine. Motion rests while apps are open.</span></p>
-      </div>
-    </div>
-    <div class="wrap walls-ctl">
-      <div class="scenes" role="radiogroup" aria-label="Wallpaper" data-scenes></div>
-      <label class="toggle"><input type="checkbox" data-moving><i aria-hidden="true"></i><span class="ar">متحركة</span><span class="en">Moving</span></label>
-    </div>
-  </section>
-
-  <!-- 6. Trust -->
-  <section class="sec trust" id="trust" aria-labelledby="trust-t">
-    <div class="wrap trust-grid">
-      <div>
-        <p class="kicker"><span class="ar">تحت الغطاء</span><span class="en">Under the hood</span></p>
-        <h2 id="trust-t"><span class="ar">يرتّب الأيقونات،<br>ولا يمسّ ملفاتك.</span><span class="en">It arranges icons.<br>It never touches your files.</span></h2>
-        <ul class="promise">
-          <li><span class="ar">لا ينقل أي ملف على سطح المكتب، ولا يحذفه، ولا يغيّر اسمه.</span><span class="en">It never moves, deletes or renames a file on your desktop.</span></li>
-          <li><span class="ar">يطلب موافقتك مرة واحدة قبل أن يحرّك أي أيقونة.</span><span class="en">It asks once before it moves any icon.</span></li>
-          <li><span class="ar">يحفظ نقطة استرجاع قبل كل ترتيب، ويمكنه إعادة سطح مكتبك الأصلي.</span><span class="en">It saves a restore point before each arrangement and can bring back your original desktop.</span></li>
-          <li><span class="ar">بلا حسابات ولا إعلانات ولا تتبّع. يتصل بالإنترنت للبحث عن التحديثات على GitHub (ويمكنك إيقاف ذلك)، ولجلب الطقس من Open‑Meteo إن أضفت أداة الطقس.</span><span class="en">No accounts, ads or tracking. It goes online to look for updates on GitHub (you can turn that off), and for weather from Open-Meteo if you add a weather widget.</span></li>
-        </ul>
-      </div>
-      <dl class="spec">
-        <div><dt><span class="ar">النظام</span><span class="en">System</span></dt><dd>Windows 10 · Windows 11 <small><span class="ar">مثبّت ‎64‑bit</span><span class="en">64-bit installer</span></small></dd></div>
-        <div><dt><span class="ar">التكامل</span><span class="en">Integration</span></dt><dd><span class="ar">أيقونات مستكشف Windows الحقيقية، في شبكتها الأصلية</span><span class="en">Your real Explorer icons, on Windows’ own grid</span></dd></div>
-        <div><dt><span class="ar">البنية</span><span class="en">Built with</span></dt><dd>Rust · Tauri 2 · WebView2</dd></div>
-        <div><dt><span class="ar">الترخيص</span><span class="en">License</span></dt><dd><span class="ar">مجاني الاستخدام، جميع الحقوق محفوظة</span><span class="en">Free to use, all rights reserved</span></dd></div>
-        <div><dt><span class="ar">التحديثات</span><span class="en">Updates</span></dt><dd><span class="ar">بضغطة من داخل التطبيق، أو عبر Microsoft Store</span><span class="en">One click inside the app, or through the Microsoft Store</span></dd></div>
-        <div><dt><span class="ar">التحكم</span><span class="en">Control</span></dt><dd><span class="ar">لكل ميزة مفتاح تشغيل وإيقاف</span><span class="en">Every feature has its own on/off switch</span></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- 7. Questions -->
-  <section class="sec faq" id="faq" aria-labelledby="faq-t">
-    <div class="wrap faq-grid">
-      <div class="faq-head">
-        <p class="kicker"><span class="ar">أسئلة</span><span class="en">Questions</span></p>
-        <h2 id="faq-t"><span class="ar">قبل أن تبدأ</span><span class="en">Before you start</span></h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary><span class="ar">ما الفرق بين نسخة الموقع ونسخة Microsoft Store؟</span><span class="en">Website version or Microsoft Store?</span></summary>
-          <p><span class="ar">إنه التطبيق نفسه. نسخة الموقع تحدّث نفسها من داخل التطبيق، ونسخة المتجر يحدّثها Microsoft Store.</span><span class="en">It is the same app. The website version updates itself from inside the app; the Store version is updated by the Microsoft Store.</span></p>
-        </details>
-        <details>
-          <summary><span class="ar">كيف أتأكد من أن الملف أصلي؟</span><span class="en">How do I check the file is genuine?</span></summary>
-          <p><span class="ar">تعرض صفحة GitHub بصمة SHA-256 لكل ملف، فقارنها ببصمة الملف الذي نزّلته.</span><span class="en">GitHub lists the SHA-256 of each file; compare it with the one you downloaded.</span> <a href="https://github.com/izagreus/desktop-studio">github.com/izagreus/desktop-studio</a></p>
-        </details>
-        <details>
-          <summary><span class="ar">لديّ نسخة قديمة، كيف أحدّثها؟</span><span class="en">I have an older version. How do I update?</span></summary>
-          <p><span class="ar">من الإصدار 0.1.4 فما بعده يحدّث التطبيق نفسه. أما النسخ الأقدم فثبّت الإصدار الجديد فوقها، وستبقى مجموعاتك كما هي.</span><span class="en">From 0.1.4 on, the app updates itself. For older versions, install the new one over it. Your groups are kept.</span></p>
-        </details>
-        <details>
-          <summary><span class="ar">كيف أوقفه أو أزيله؟</span><span class="en">How do I stop or remove it?</span></summary>
-          <p><span class="ar">من الإعدادات داخل التطبيق اختر Restore my original desktop لتعود الأيقونات إلى أماكنها، ثم أزِله من Installed apps في إعدادات Windows.</span><span class="en">In the app’s Settings choose Restore my original desktop, then uninstall it from Installed apps in Windows Settings.</span></p>
-        </details>
-        <details>
-          <summary><span class="ar">هل هناك ما ينبغي أن أعرفه قبل التثبيت؟</span><span class="en">Anything I should know first?</span></summary>
-          <p><span class="ar">يجب إيقاف خيار Auto arrange icons على سطح المكتب. والألواح الحية خلف الأيقونات ميزة تجريبية؛ فإن لم يدعمها إصدار Windows لديك، تُرسم المجموعات على الخلفية.</span><span class="en">Auto arrange icons must be off on your desktop. The live panels behind the icons are experimental. If your Windows version does not support them, groups are drawn into the wallpaper.</span></p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Download -->
-  <section class="sec download" id="download" aria-labelledby="dl-t">
-    <div class="wrap dl-in">
-      <img class="dl-icon" src="icon.png" width="72" height="72" alt="">
-      <h2 id="dl-t"><span class="ar">رتّب سطح مكتبك اليوم.</span><span class="en">Put your desktop in order today.</span></h2>
-      <p class="sub"><span class="ar">مجاني، ويبقى مجانيًا. بلا حساب ولا إعلانات.</span><span class="en">Free, and it stays free. No account, no ads.</span></p>
-      <div class="cta center">
-        <a class="btn btn-main btn-lg" data-get="store" href="https://apps.microsoft.com/detail/9P6R2FS53653">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3z"/><path fill="currentColor" d="M12.5 3H21v8.5h-8.5z"/><path fill="currentColor" d="M3 12.5h8.5V21H3z"/><path fill="currentColor" d="M12.5 12.5H21V21h-8.5z"/></svg>
-          <span class="ar">تنزيل من Microsoft Store</span><span class="en">Get it from Microsoft Store</span>
-        </a>
-        <a class="btn btn-quiet btn-lg" data-get="exe" href="https://github.com/izagreus/desktop-studio/releases/latest">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
-          <span class="ar">تنزيل مباشر (.exe)</span><span class="en">Direct download (.exe)</span>
-        </a>
-      </div>
-      <p class="meta" data-ver-line hidden><span class="ar">المثبّت المباشر · الإصدار <b data-ver></b> · <b data-size></b> · ‎64‑bit · Windows 10 و 11</span><span class="en">Direct installer · Version <b data-ver></b> · <b data-size></b> · 64-bit · Windows 10 and 11</span></p>
-      <p class="dlc" data-dlc hidden><b data-dl-n>0</b> <span class="ar">عملية تنزيل للمثبّت حتى الآن، بحسب GitHub</span><span class="en">installer downloads so far, counted by GitHub</span></p>
-
-      <div class="news" id="new">
-        <div class="news-head">
-          <h3><span class="ar">الجديد في هذا الإصدار</span><span class="en">New in this version</span></h3>
-          <span class="pill" data-news-ver></span>
-          <span class="meta" data-news-date></span>
-        </div>
-        <ul data-news-list></ul>
-        <a class="more" data-news-link href="https://github.com/izagreus/desktop-studio/releases"><span class="ar">ملاحظات الإصدار كاملة على GitHub</span><span class="en">Full release notes on GitHub</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Support -->
-  <section class="sec support" id="support" aria-labelledby="support-t">
-    <div class="wrap support-in">
-      <div>
-        <h2 id="support-t"><span class="ar">ادعم Desktop Studio</span><span class="en">Support Desktop Studio</span></h2>
-        <p class="sub"><span class="ar">التطبيق مجاني وسيبقى كذلك. إن أفادك وأردت دعم تطويره، يمكنك تحويل أي مبلغ يناسبك عبر كي كارد. ولا بأس إن لم تستطع: نجمة على <a href="https://github.com/izagreus/desktop-studio">GitHub</a> أو مشاركة الموقع تفيد كثيرًا.</span><span class="en">The app is free and will stay free. If it helps you and you’d like to support its development, you can send any amount through Qi Card. Can’t pay? A star on <a href="https://github.com/izagreus/desktop-studio">GitHub</a> or sharing this page helps a lot.</span></p>
-      </div>
-      <div class="pay">
-        <span class="lbl"><span class="ar">رقم حساب كي كارد / SuperQi · من داخل العراق</span><span class="en">Qi Card / SuperQi account number · from inside Iraq</span></span>
-        <!-- The one place the account number is written; the support dialog reads it from here. -->
-        <code class="num" id="qi">7141601463</code>
-        <button class="chip copy" type="button" data-copy></button>
-      </div>
-    </div>
-  </section>
+  <section class="wrap help" id="support"><h2><span class="en">Support the project</span><span class="ar">ادعم المشروع</span></h2>
+    <div><p><span class="en">Desktop Studio is free and will stay free. If it helps you, you can send any amount through Qi Card from inside Iraq. A review on Microsoft Store helps just as much.</span><span class="ar">Desktop Studio مجاني وسيبقى مجانيًا. إن أفادك، يمكنك تحويل أي مبلغ عبر كي كارد من داخل العراق. كما أن تقييمك على Microsoft Store يفيدنا كثيرًا.</span></p>
+    <div class="pay"><span class="note"><span class="en">Qi Card / SuperQi account</span><span class="ar">رقم حساب كي كارد / SuperQi</span></span><code id="qi">7141601463</code><button class="btn quiet needs-js" type="button" data-copy aria-live="polite"></button></div></div></section>
+</div>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>Desktop Studio · <a href="https://nezerostudio.com">Nezero Studio</a></span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/izagreus/desktop-studio">GitHub</a>
-      <a href="https://github.com/izagreus/desktop-studio/releases"><span class="ar">الإصدارات</span><span class="en">Releases</span></a>
-      <a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
-      <span>© 2026 Nezero Studio</span>
-    </nav>
-  </div>
-</footer>
-
-<dialog id="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-d">
-  <div class="dlg">
-    <button class="x" type="button" data-close aria-label="Close">×</button>
-    <h2 id="dlg-t"><span class="ar">هل تودّ دعم تطوير Desktop Studio؟</span><span class="en">Would you like to support Desktop Studio?</span></h2>
-    <p id="dlg-d"><span class="ar">التطبيق مجاني. إن أردت دعم تطويره، يمكنك تحويل أي مبلغ يناسبك عبر كي كارد.</span><span class="en">The app is free. If you’d like to support its development, you can send any amount that suits you through Qi Card.</span></p>
-    <span class="lbl" id="dlg-l"><span class="ar">رقم حساب كي كارد / SuperQi</span><span class="en">Qi Card / SuperQi account number</span></span>
-    <div class="row">
-      <code class="num" id="dlg-num" aria-labelledby="dlg-l"></code>
-      <button class="chip copy" type="button" data-copy></button>
-    </div>
-    <a class="btn btn-main go" id="go" href="https://github.com/izagreus/desktop-studio/releases"></a>
-  </div>
-</dialog>
-
-<!--release--><script id="release" type="application/json">{"version":"0.1.42","date":"2026-12-19","notes":"https://github.com/izagreus/desktop-studio/releases/tag/v0.1.42","exe":{"url":"https://github.com/izagreus/desktop-studio/releases/download/v0.1.42/Desktop.Studio_0.1.42_x64-setup.exe","name":"Desktop.Studio_0.1.42_x64-setup.exe","size":4433690},"downloads":182,"highlights":{"version":"0.1.42","ar":["تغيير الصوت في النوتش صار سلسًا: الشريط والرقم ومكبر الصوت تتحرك معًا فور الضغط","احذف عدة مجموعات دفعة واحدة أو بمفتاح Delete، وزر في كل ودجت يفتح بطاقته في المعرض","يتوقف البرنامج عن إعادة ترتيب الأيقونات عند إطفاء الشاشة، ويبقى سريع الاستجابة ونافذته مغلقة"],"en":["Changing the volume is smooth in the notch: the bar, the number and the speaker move together at once","Delete several groups in one go or with the Delete key, and open any widget’s card in the gallery with one button","The app no longer keeps re-arranging icons while the monitors are off, and stays quick with its window closed"]}}</script><!--/release-->
-<script type="module" src="assets/main.js"></script>
+<footer class="wrap foot"><span>© 2026 <a href="https://nezerostudio.com">Nezero Studio</a></span><a href="privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a><a href="https://github.com/izagreus/desktop-studio/releases"><span class="en">Release notes</span><span class="ar">ملاحظات الإصدارات</span></a><a href="https://github.com/izagreus/desktop-studio/issues"><span class="en">Report a problem</span><span class="ar">الإبلاغ عن مشكلة</span></a><span class="legal"><span class="en">Product names and icons in the demo belong to their owners. Desktop Studio is not affiliated with Microsoft.</span><span class="ar">أسماء المنتجات وأيقوناتها في العرض ملك لأصحابها. Desktop Studio غير تابع لشركة Microsoft.</span></span></footer>
+<!--release--><script id="release" type="application/json">{"version":"0.1.42","date":"2026-12-19","notes":"https://github.com/izagreus/desktop-studio/releases/tag/v0.1.42","exe":{"url":"https://github.com/izagreus/desktop-studio/releases/download/v0.1.42/Desktop.Studio_0.1.42_x64-setup.exe","name":"Desktop.Studio_0.1.42_x64-setup.exe","size":4433690},"downloads":188,"highlights":{"version":"0.1.42","ar":["تغيير الصوت في Notch أصبح سلسًا: يتحرك الشريط والرقم ومؤشر الصوت معًا فور الضغط","احذف عدة مجموعات دفعة واحدة أو بمفتاح Delete، وافتح بطاقة أي أداة في المعرض بزر واحد","لم يعد التطبيق يعيد ترتيب الأيقونات أثناء إطفاء الشاشات، ويبقى سريع الاستجابة ونافذته مغلقة"],"en":["Changing the volume is smooth in the Notch: the bar, the number and the speaker move together at once","Delete several groups in one go or with the Delete key, and open any widget’s card in the gallery with one button","The app no longer keeps re-arranging icons while the monitors are off, and stays quick with its window closed"]}}</script><!--/release-->
+<script type="module" src="assets/home/home.js"></script>
 </body>
 </html>

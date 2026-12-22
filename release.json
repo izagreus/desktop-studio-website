@@ -7,16 +7,16 @@
     "name": "Desktop.Studio_0.1.42_x64-setup.exe",
     "size": 4433690
   },
-  "downloads": 182,
+  "downloads": 188,
   "highlights": {
     "version": "0.1.42",
     "ar": [
-      "تغيير الصوت في النوتش صار سلسًا: الشريط والرقم ومكبر الصوت تتحرك معًا فور الضغط",
-      "احذف عدة مجموعات دفعة واحدة أو بمفتاح Delete، وزر في كل ودجت يفتح بطاقته في المعرض",
-      "يتوقف البرنامج عن إعادة ترتيب الأيقونات عند إطفاء الشاشة، ويبقى سريع الاستجابة ونافذته مغلقة"
+      "تغيير الصوت في Notch أصبح سلسًا: يتحرك الشريط والرقم ومؤشر الصوت معًا فور الضغط",
+      "احذف عدة مجموعات دفعة واحدة أو بمفتاح Delete، وافتح بطاقة أي أداة في المعرض بزر واحد",
+      "لم يعد التطبيق يعيد ترتيب الأيقونات أثناء إطفاء الشاشات، ويبقى سريع الاستجابة ونافذته مغلقة"
     ],
     "en": [
-      "Changing the volume is smooth in the notch: the bar, the number and the speaker move together at once",
+      "Changing the volume is smooth in the Notch: the bar, the number and the speaker move together at once",
       "Delete several groups in one go or with the Delete key, and open any widget’s card in the gallery with one button",
       "The app no longer keeps re-arranging icons while the monitors are off, and stays quick with its window closed"
     ]
