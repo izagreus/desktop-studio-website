@@ -25,8 +25,9 @@ a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;curs
 .top.past{background:var(--ink);border-bottom:1px solid var(--rule)}
 
 /* ---------- the tour ---------- */
-.tour{position:relative;height:calc(4*115vh + 140vh);height:calc(4*115svh + 140svh)}
-.spot{position:absolute;top:calc(var(--n)*115vh);top:calc(var(--n)*115svh);width:1px;height:1px}
+.tour{position:relative;--ch:max(115vh,1450px);--rest:140vh;height:calc(4*var(--ch) + var(--rest))} /* a chapter is never shorter than on a big screen: a laptop's wheel or touchpad would rush it */
+@supports (height:1svh){.tour{--ch:max(115svh,1450px);--rest:140svh}}
+.spot{position:absolute;top:calc(var(--n)*var(--ch));width:1px;height:1px}
 .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink);contain:paint}
 #desk{position:absolute;inset:0}
 .shade{position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateZ(0)}

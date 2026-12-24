@@ -20,21 +20,35 @@ adds.onclick = (e) => {
 drawAdds();
 
 // The motion follows the scroll: each chapter has a short rest, and between two rests everything is drawn at the point
-// the visitor has reached. A frame is only asked for while something still moves.
+// the visitor has reached. However hard the wheel or touchpad is pushed, one chapter takes about a second to become the
+// next (PACE, chapters a second), and the motion starts and stops softly (SOFT, seconds). A frame is only asked for while something still moves.
 const phone = matchMedia("(max-width:639px),(max-aspect-ratio:19/20)"); // the same rule as in home.css and desk.js
 const still = matchMedia("(prefers-reduced-motion: reduce)"), shades = { widgets: $(".shade.side"), notch: $(".shade.low") }, wallShade = $(".shade.wall");
-let now = -1, x = 0, goal = 0, raf = 0, last = 0, L = 1, end = 1;
+let now = -1, x = 0, goal = 0, raf = 0, last = 0, L = 1, end = 1, vel = 0, fade = null;
+const PACE = 1.05, SOFT = 0.2;
 const act = () => $('[data-acts] [aria-checked="true"]').dataset.v;
 const measure = () => { if (phone.matches) return; L = $("#groups").offsetTop - $("#start").offsetTop; end = tour.offsetHeight; aim(); };
 function aim() {
   if (phone.matches) return;
   const s = scrollY / L, k = Math.min(CHAPTERS.length - 1, Math.floor(s)), r = s - k;
-  goal = Math.min(CHAPTERS.length - 1, k + Math.min(1, Math.max(0, (r - (k ? 0.24 : 0.04)) / (k ? 0.62 : 0.78)))); if (still.matches) goal = Math.round(goal);
+  goal = Math.min(CHAPTERS.length - 1, k + Math.min(1, Math.max(0, (r - (k ? 0.24 : 0.04)) / (k ? 0.62 : 0.78)))); if (still.matches) { goal = Math.round(goal); swap(); return; }
   if (!raf && goal !== x) { last = performance.now(); raf = requestAnimationFrame(frame); }
 }
 function frame(t) {
-  x = still.matches ? goal : goal + (x - goal) * Math.exp(-Math.min(50, Math.max(0, t - last)) / 70); last = t; if (Math.abs(goal - x) < 0.0008) x = goal;
+  const dt = Math.min(50, Math.max(0, t - last)) / 1000; last = t;
+  if (scrollY > end) { x = goal; vel = 0; } // the desktop has left the screen: nothing to watch
+  else if (dt) { // a critically damped spring with a speed limit
+    const k = 2 / SOFT, e = Math.exp(-k * dt), far = Math.max(-PACE * SOFT, Math.min(PACE * SOFT, x - goal)), to = x - far, q = (vel + k * far) * dt, was = x;
+    x = to + (far + q) * e; vel = (vel - k * q) * e; if ((was < goal) === (x > goal) || (Math.abs(goal - x) < 0.0008 && Math.abs(vel) < 0.01)) { x = goal; vel = 0; }
+  }
   at(x); raf = x === goal ? 0 : requestAnimationFrame(frame);
+}
+/** Windows' animation effects are off: nothing travels, the picture fades out and the next one fades in. */
+function swap() {
+  if (fade || x === goal) return; const el = $(".scene"), away = scrollY > end;
+  if (away || now < 0) { x = goal; at(x); return; }
+  fade = el.animate({ opacity: [1, 0] }, { duration: 220, easing: "ease-in", fill: "forwards" });
+  fade.onfinish = () => { x = goal; at(x); const out = fade; fade = el.animate({ opacity: [0, 1] }, { duration: 380, easing: "ease-out" }); out.cancel(); fade.onfinish = () => { fade = null; swap(); }; };
 }
 const at = (v) => { const i = Math.min(CHAPTERS.length - 2, Math.max(0, Math.floor(v))); paint(i, i + 1, Math.max(0, v - i)); };
 /** Draws the page at the point t of the way from chapter a to chapter b. */
@@ -77,7 +91,7 @@ scene.addEventListener("touchend", (e) => {
 }, { passive: true });
 /** Turned on its side or a window made narrow: the other way of showing the page takes over where it was. */
 function mode() {
-  cancelAnimationFrame(tween); cancelAnimationFrame(raf); raf = 0; now = -1;
+  cancelAnimationFrame(tween); cancelAnimationFrame(raf); raf = 0; now = -1; vel = 0;
   if (phone.matches) { root.dataset.tab = tab; const to = tab === "mess" || tab === "more" ? +sorted : CHAPTERS.indexOf(tab); paint(to, to ? to - 1 : 1, 0); }
   else { delete root.dataset.tab; measure(); x = goal; at(x); }
 }
@@ -116,8 +130,8 @@ copyBtn.onclick = async () => { try { await navigator.clipboard.writeText($("#qi
 
 /* ---------- language ---------- */
 const META = {
-  en: ["Desktop Studio: organize your Windows desktop icons, free", "Group your Windows desktop icons, keep new ones sorted, and add widgets and a Notch. Your files stay where they are. Free on Microsoft Store."],
-  ar: ["Desktop Studio: نظّم أيقونات سطح المكتب في Windows مجانًا", "اجمع أيقونات سطح المكتب في مجموعات ذكية، وأضف أدوات مفيدة وNotch أعلى الشاشة. تبقى ملفاتك في أماكنها. مجاني على Microsoft Store."],
+  en: ["Desktop Studio: organize your Windows desktop icons", "Group your Windows desktop icons, keep new ones sorted, and add widgets and a Notch. Your files stay where they are."],
+  ar: ["Desktop Studio: نظّم أيقونات سطح المكتب في Windows", "اجمع أيقونات سطح المكتب في مجموعات ذكية، وأضف أدوات مفيدة وNotch أعلى الشاشة. تبقى ملفاتك في أماكنها."],
 };
 function setLang(l, tell) {
   root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr"; document.title = META[l][0]; $('meta[name="description"]').content = META[l][1];
