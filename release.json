@@ -1,24 +1,24 @@
 {
-  "version": "0.1.45",
-  "date": "2026-12-24",
-  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.45",
+  "version": "0.1.46",
+  "date": "2026-12-27",
+  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.46",
   "exe": {
-    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.45/Desktop.Studio_0.1.45_x64-setup.exe",
-    "name": "Desktop.Studio_0.1.45_x64-setup.exe",
-    "size": 12438281
+    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.46/Desktop.Studio_0.1.46_x64-setup.exe",
+    "name": "Desktop.Studio_0.1.46_x64-setup.exe",
+    "size": 14663978
   },
-  "downloads": 188,
+  "downloads": 191,
   "highlights": {
-    "version": "0.1.45",
+    "version": "0.1.46",
     "ar": [
-      "واجهة جديدة بمعاينة مباشرة وجولة ترحيب، ومفتاح يوقف المجموعات ويعيد كل أيقونة إلى مكانها تمامًا",
-      "اثنتا عشرة خلفية جديدة، وجبل يتغير ضوؤه مع يومك: الفجر والنهار والغروب والغسق والليل",
-      "يفتح النتوء والجزيرة بسلاسة من أول مرة، ويفتحان التنزيلات المنتهية ويخبرانك بالإصدار الجديد"
+      "أخف بكثير: يرسم Windows نفسه سطح المكتب وNotch والأدوات بدلًا من صفحة ويب، فانخفضت الذاكرة على جهاز الاختبار لدينا من نحو 245 ميغابايت إلى نحو 46",
+      "مؤقت وبومودورو وساعة إيقاف وقائمة مهام قصيرة في Notch، وإشعارات برامجك الأخرى فيه إن شغّلتها",
+      "ارمِ أيقونة فتطير عائدة إلى مجموعتها، وفي وضع التحرير تتحرك كل مجموعة مع أيقوناتها"
     ],
     "en": [
-      "A redesigned app with live previews and a welcome tour, and a switch that puts every icon back exactly where it was",
-      "Twelve new wallpapers, and a mountain whose light follows your day: dawn, day, sunset, dusk and night",
-      "The notch and island open smoothly from the first time, open finished downloads, and tell you about a new version"
+      "Much lighter: Windows itself draws the desktop, the notch and the widgets instead of a web page, and memory on our test PC went from about 245 MB to about 46 MB",
+      "A timer, Pomodoro, a stopwatch and a short task list in the notch, and notifications of your other apps if you turn them on",
+      "Throw an icon and it flies back to its group, and in edit mode every group moves with its icons"
     ]
   }
 }
