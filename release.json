@@ -1,24 +1,24 @@
 {
-  "version": "0.1.46",
-  "date": "2026-12-27",
-  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.46",
+  "version": "0.1.47",
+  "date": "2026-12-30",
+  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.47",
   "exe": {
-    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.46/Desktop.Studio_0.1.46_x64-setup.exe",
-    "name": "Desktop.Studio_0.1.46_x64-setup.exe",
-    "size": 14663978
+    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.47/Desktop.Studio_0.1.47_x64-setup.exe",
+    "name": "Desktop.Studio_0.1.47_x64-setup.exe",
+    "size": 14688009
   },
-  "downloads": 191,
+  "downloads": 194,
   "highlights": {
-    "version": "0.1.46",
+    "version": "0.1.47",
     "ar": [
-      "أخف بكثير: يرسم Windows نفسه سطح المكتب وNotch والأدوات بدلًا من صفحة ويب، فانخفضت الذاكرة على جهاز الاختبار لدينا من نحو 245 ميغابايت إلى نحو 46",
-      "مؤقت وبومودورو وساعة إيقاف وقائمة مهام قصيرة في Notch، وإشعارات برامجك الأخرى فيه إن شغّلتها",
-      "ارمِ أيقونة فتطير عائدة إلى مجموعتها، وفي وضع التحرير تتحرك كل مجموعة مع أيقوناتها"
+      "عدة مجلدات في أداة مجلد واحدة: اخترها من إعدادات الأداة، ومرّر صفّها أفقيًا على سطح المكتب",
+      "نقرة واحدة على المجلد تعرض ملفاته، ونقرتان على المجلد أو الملف تفتحانه",
+      "وضع التحرير يفتح بهدوء: لا يتحرك شيء قبل أن تسحبه"
     ],
     "en": [
-      "Much lighter: Windows itself draws the desktop, the notch and the widgets instead of a web page, and memory on our test PC went from about 245 MB to about 46 MB",
-      "A timer, Pomodoro, a stopwatch and a short task list in the notch, and notifications of your other apps if you turn them on",
-      "Throw an icon and it flies back to its group, and in edit mode every group moves with its icons"
+      "Several folders in one folder widget: choose them in its settings and scroll the row sideways on your desktop",
+      "One click on a folder shows its files, a double-click opens the folder or the file",
+      "Edit mode opens calmly: nothing moves until you drag it"
     ]
   }
 }
