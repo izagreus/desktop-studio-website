@@ -1,24 +1,24 @@
 {
-  "version": "0.1.47",
-  "date": "2026-12-30",
-  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.47",
+  "version": "0.1.48",
+  "date": "2026-12-31",
+  "notes": "https://github.com/izagreus/desktop-studio/releases/tag/v0.1.48",
   "exe": {
-    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.47/Desktop.Studio_0.1.47_x64-setup.exe",
-    "name": "Desktop.Studio_0.1.47_x64-setup.exe",
-    "size": 14688009
+    "url": "https://github.com/izagreus/desktop-studio/releases/download/v0.1.48/Desktop.Studio_0.1.48_x64-setup.exe",
+    "name": "Desktop.Studio_0.1.48_x64-setup.exe",
+    "size": 14688237
   },
-  "downloads": 194,
+  "downloads": 198,
   "highlights": {
-    "version": "0.1.47",
+    "version": "0.1.48",
     "ar": [
-      "عدة مجلدات في أداة مجلد واحدة: اخترها من إعدادات الأداة، ومرّر صفّها أفقيًا على سطح المكتب",
-      "نقرة واحدة على المجلد تعرض ملفاته، ونقرتان على المجلد أو الملف تفتحانه",
-      "وضع التحرير يفتح بهدوء: لا يتحرك شيء قبل أن تسحبه"
+      "إصلاح: ويدجت المجلد ومازج الصوت وقطع الحاسوب تبقى دائمًا خلف نوافذك المفتوحة",
+      "عدة مجلدات في ويدجت مجلد واحد: اخترها من إعدادات الويدجت، ومرّر صفّها أفقيًا على سطح المكتب",
+      "نقرة واحدة على المجلد تعرض ملفاته، ونقرتان على المجلد أو الملف تفتحانه"
     ],
     "en": [
+      "Fixed: the folder, volume mixer and PC parts widgets always stay behind your open windows",
       "Several folders in one folder widget: choose them in its settings and scroll the row sideways on your desktop",
-      "One click on a folder shows its files, a double-click opens the folder or the file",
-      "Edit mode opens calmly: nothing moves until you drag it"
+      "One click on a folder shows its files, a double-click opens the folder or the file"
     ]
   }
 }
